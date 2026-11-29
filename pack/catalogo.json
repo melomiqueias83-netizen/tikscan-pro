@@ -4,7 +4,7 @@
     {
       "id": "guerreira",
       "nome": "Guerreira da Batalha",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Guerreira.mp4",
       "formato": "MP4",
       "ativo": true
@@ -12,7 +12,7 @@
     {
       "id": "zeus",
       "nome": "Zeus — Deus do Olimpo",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Zeus02.mp4",
       "formato": "MP4",
       "ativo": true
@@ -20,7 +20,7 @@
     {
       "id": "leao",
       "nome": "Leão Rugindo",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Leaorei.mp4",
       "formato": "MP4",
       "ativo": true
@@ -28,7 +28,7 @@
     {
       "id": "diamante",
       "nome": "Diamante VIP",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/diamante1.mp4",
       "formato": "MP4",
       "ativo": true
@@ -36,7 +36,7 @@
     {
       "id": "bau",
       "nome": "Baú de Moedas",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/bau.mp4",
       "formato": "MP4",
       "ativo": true
@@ -44,7 +44,7 @@
     {
       "id": "anubis",
       "nome": "Anúbis — Guardião",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Anubis.mp4",
       "formato": "MP4",
       "ativo": true
@@ -52,7 +52,7 @@
     {
       "id": "dragao",
       "nome": "Dragão Supremo",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Dragrao.mp4",
       "formato": "MP4",
       "ativo": true
@@ -60,7 +60,7 @@
     {
       "id": "fenix",
       "nome": "Fênix Renascida",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Fenix.mp4",
       "formato": "MP4",
       "ativo": true
@@ -68,7 +68,7 @@
     {
       "id": "samurai",
       "nome": "Samurai da Batalha",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Samuray.mp4",
       "formato": "MP4",
       "ativo": true
@@ -76,7 +76,7 @@
     {
       "id": "valquiria",
       "nome": "Valquíria Guerreira",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/Valquiria3.mp4",
       "formato": "MP4",
       "ativo": true
@@ -84,7 +84,7 @@
     {
       "id": "luva-boxe",
       "nome": "Luva de Boxe (PK)",
-      "categoria": "Batalha PK",
+      "categoria": "Luva",
       "arquivo": "pack/luva.mp4",
       "formato": "MP4",
       "ativo": true
@@ -92,7 +92,7 @@
     {
       "id": "x2",
       "nome": "Multiplicador 2X",
-      "categoria": "Batalha PK",
+      "categoria": "X2",
       "arquivo": "pack/x2.mp4",
       "formato": "MP4",
       "ativo": true
@@ -100,7 +100,7 @@
     {
       "id": "x3",
       "nome": "Multiplicador 3X",
-      "categoria": "Batalha PK",
+      "categoria": "X3",
       "arquivo": "pack/x3.mp4",
       "formato": "MP4",
       "ativo": true
@@ -108,7 +108,7 @@
     {
       "id": "tap-tap",
       "nome": "Tap Tap (Curtidas)",
-      "categoria": "Interação",
+      "categoria": "Tap",
       "arquivo": "pack/tap.mp4",
       "formato": "MP4",
       "ativo": true
@@ -116,7 +116,7 @@
     {
       "id": "galaxia",
       "nome": "Galáxia / Universo",
-      "categoria": "Efeito 3D",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/galaxia.webm",
       "formato": "WEBM Transparente",
       "ativo": false
@@ -124,7 +124,7 @@
     {
       "id": "sniper",
       "nome": "Rei Sniper (Bazuca)",
-      "categoria": "Batalha PK",
+      "categoria": "Batalha 3D",
       "arquivo": "pack/sniper.webm",
       "formato": "WEBM Transparente",
       "ativo": false
