@@ -617,11 +617,7 @@
       grid.querySelectorAll('.copy-fx-btn').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard?.writeText(b.dataset.copyFx);showToast('Link Web transparente copiado para o PRISM!');}));
     }
 
-    document.querySelectorAll('.eb-filter').forEach(b=>b.addEventListener('click',()=>{
-      currentCatFilter=b.dataset.catFilter;
-      document.querySelectorAll('.eb-filter').forEach(x=>{const on=x===b;x.classList.toggle('bg-pink-600',on);x.classList.toggle('text-white',on);x.classList.toggle('bg-ts-card',!on);x.classList.toggle('border',!on);});
-      renderClientPackDownloads();
-    }));
+    
 
     // =========================================================================
     // CHECKOUT PIX QR CODE + POLLING AUTOMÁTICO MERCADO PAGO
