@@ -690,16 +690,7 @@
       playFxOnElement(document.getElementById('fxStageVideo'),item.arquivo,null);
       showToast(`Disparando na Tela: ${item.nome}`);
     }
-
-    function playFxOnElement(vidEl,src,idleEl){
-      if(!vidEl||!src)return;
-      if(idleEl)idleEl.classList.add('hidden');
-      vidEl.classList.remove('hidden');
-      vidEl.src=src;vidEl.currentTime=0;vidEl.muted=false;
-      vidEl.play().catch(()=>{vidEl.muted=true;vidEl.play().catch(()=>{});});
-      vidEl.onended=()=>{vidEl.classList.add('hidden');if(idleEl)idleEl.classList.remove('hidden');};
-    }
-
+    
     function renderEventsActions(){
       const list=document.getElementById('eventsActionsList'),q=(document.getElementById('searchActionInput')?.value||'').toLowerCase();
       if(!list)return;
