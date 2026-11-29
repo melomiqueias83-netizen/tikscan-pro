@@ -617,7 +617,213 @@
       grid.querySelectorAll('.copy-fx-btn').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard?.writeText(b.dataset.copyFx);showToast('Link Web transparente copiado para o PRISM!');}));
     }
 
-    
+    // MOTOR WEBGL COMPARTILHADO (CHROMA VERDE + DESPILL / LUMA PRETO / OCULTA MARCA CANTO)
+    const FX_VS=`attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}`;
+    const FX_FS=`precision mediump float;uniform sampler2D uTex;uniform int uMode;uniform float uThreshold;uniform float uSmooth;uniform float uDespill;uniform int uHideCorner;varying vec2 vUv;void main(){vec4 tex=texture2D(uTex,vUv);float alpha=tex.a;if(uMode==1){float rb=max(tex.r,tex.b);float gd=tex.g-rb;alpha=1.0-smoothstep(uThreshold,uThreshold+uSmooth,gd);if(tex.g>rb&&uDespill>0.0){tex.g=mix(tex.g,rb,clamp(gd*4.5,0.0,1.0)*uDespill);}}else if(uMode==2){alpha=smoothstep(uThreshold,uThreshold+uSmooth,max(tex.r,max(tex.g,tex.b)));}if(uHideCorner==1){float mx=smoothstep(0.91,0.94,vUv.x);float my=1.0-smoothstep(0.04,0.07,vUv.y);alpha*=(1.0-mx*my);}gl_FragColor=vec4(tex.rgb,alpha);}`;
+    function createWebGLKeyer(canvas){
+      const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,preserveDrawingBuffer:true});
+      if(!gl)return null;
+      const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
+      const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,FX_VS));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FX_FS));gl.linkProgram(pg);gl.useProgram(pg);
+      const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const loc=gl.getAttribLocation(pg,'aPos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+      const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      const U=n=>gl.getUniformLocation(pg,n);
+      return{
+        render(vid,mode,thresh,smooth,despill,hideCorner){
+          if(!vid||vid.readyState<2)return;
+          const w=vid.videoWidth||720,h=vid.videoHeight||1280;
+          if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+          gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+          try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,vid);}catch{return;}
+          gl.uniform1i(U('uMode'),mode);gl.uniform1f(U('uThreshold'),thresh);gl.uniform1f(U('uSmooth'),smooth);
+          gl.uniform1f(U('uDespill'),despill);gl.uniform1i(U('uHideCorner'),hideCorner);
+          gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+        }
+      };
+    }
+    function detectKeyConfig(vid){
+      let mode=1,thresh=0.08,smooth=0.14,despill=0.90;
+      const force=new URLSearchParams(window.location.search).get('key');
+      if(force!==null){mode=Number(force);}
+      else{
+        try{
+          const tc=document.createElement('canvas');tc.width=32;tc.height=32;const tx=tc.getContext('2d');
+          tx.drawImage(vid,0,0,32,32);
+          const pts=[[3,3],[28,3],[3,16]].map(([x,y])=>tx.getImageData(x,y,1,1).data);
+          const greens=pts.filter(p=>p[1]>p[0]*1.25&&p[1]>p[2]*1.25&&p[1]>50).length;
+          const blacks=pts.filter(p=>p[0]<28&&p[1]<28&&p[2]<28).length;
+          mode=greens>=2?1:(blacks>=2?2:0);
+        }catch{mode=1;}
+      }
+      if(mode===2){thresh=0.06;smooth=0.10;despill=0.0;}
+      return{mode,thresh,smooth,despill,hideCorner:1};
+    }
+
+    let stageKeyer=null,stageCanvas=null,stageRaf=0;
+    function playFxOnElement(vidEl,src,idleEl){
+      if(!vidEl||!src)return;
+      cancelAnimationFrame(stageRaf);
+      if(idleEl)idleEl.classList.add('hidden');
+      vidEl.classList.remove('hidden');
+      vidEl.crossOrigin='anonymous';
+      const isMp4=/\.mp4(\?|$)/i.test(src);
+      if(!stageCanvas&&vidEl.parentElement){
+        stageCanvas=document.createElement('canvas');
+        stageCanvas.className='w-full h-full object-contain bg-transparent hidden';
+        vidEl.parentElement.appendChild(stageCanvas);
+        stageKeyer=createWebGLKeyer(stageCanvas);
+      }
+      if(isMp4&&stageKeyer&&stageCanvas){
+        vidEl.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0.001;pointer-events:none;';
+        stageCanvas.classList.remove('hidden');
+        vidEl.onloadeddata=()=>{
+          const cfg=detectKeyConfig(vidEl);
+          const loopDraw=()=>{
+            if(vidEl.ended||vidEl.classList.contains('hidden'))return;
+            stageKeyer.render(vidEl,cfg.mode,cfg.thresh,cfg.smooth,cfg.despill,cfg.hideCorner);
+            stageRaf=requestAnimationFrame(loopDraw);
+          };
+          loopDraw();
+        };
+      }else{
+        vidEl.style.cssText='';
+        if(stageCanvas)stageCanvas.classList.add('hidden');
+      }
+      vidEl.src=src;vidEl.currentTime=0;vidEl.muted=false;
+      vidEl.play().catch(()=>{vidEl.muted=true;vidEl.play().catch(()=>{});});
+      vidEl.onended=()=>{
+        cancelAnimationFrame(stageRaf);
+        vidEl.classList.add('hidden');vidEl.style.cssText='';
+        if(stageCanvas)stageCanvas.classList.add('hidden');
+        if(idleEl)idleEl.classList.remove('hidden');
+      };
+    }
+
+    async function exportMp4ToTransparentWebm(src,outName,btn){
+      const mime=['video/webm;codecs=vp8,opus','video/webm;codecs=vp8','video/webm;codecs=vp9,opus','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+      if(!mime)return showToast('Seu navegador não suporta gravação WebM.');
+      const origTxt=btn.textContent;btn.disabled=true;btn.textContent='Preparando...';
+      const vid=document.createElement('video');vid.crossOrigin='anonymous';vid.playsInline=true;vid.muted=false;vid.src=src;
+      let actx=null;
+      try{
+        await new Promise((res,rej)=>{vid.onloadeddata=res;vid.onerror=rej;setTimeout(()=>rej(new Error('timeout')),15000);});
+        const cfg=detectKeyConfig(vid),natW=vid.videoWidth||720,natH=vid.videoHeight||1280;
+        const scale=Math.min(1,1280/Math.max(natW,natH)),w=Math.round((natW*scale)/2)*2,h=Math.round((natH*scale)/2)*2;
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        const keyer=createWebGLKeyer(c);if(!keyer)throw new Error('WebGL indisponível');
+        const vs=c.captureStream(30),tracks=[...vs.getVideoTracks()];
+        try{
+          const AC=window.AudioContext||window.webkitAudioContext;
+          if(AC){actx=new AC();const sn=actx.createMediaElementSource(vid),dst=actx.createMediaStreamDestination();sn.connect(dst);tracks.push(...dst.stream.getAudioTracks());}
+        }catch{}
+        const rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mime,videoBitsPerSecond:3_500_000,audioBitsPerSecond:128_000}),chunks=[];
+        rec.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
+        const done=new Promise(res=>{rec.onstop=res;});
+        vid.currentTime=0;rec.start(100);await vid.play().catch(()=>{vid.muted=true;return vid.play();});
+        const dur=vid.duration||6;
+        const draw=()=>{
+          if(vid.ended||rec.state==='inactive')return;
+          keyer.render(vid,cfg.mode,cfg.thresh,cfg.smooth,cfg.despill,cfg.hideCorner);
+          btn.textContent=`Convertendo .WEBM (${Math.min(99,Math.round(((vid.currentTime||0)/dur)*100))}%)`;
+          requestAnimationFrame(draw);
+        };
+        draw();
+        await new Promise(res=>{vid.onended=res;setTimeout(res,dur*1000+400);});
+        if(rec.state!=='inactive')rec.stop();
+        await done;
+        const url=URL.createObjectURL(new Blob(chunks,{type:mime})),a=document.createElement('a');
+        a.href=url;a.download=outName;document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),4000);
+        showToast(`${outName} transparente baixado!`);
+      }catch(err){showToast('Erro ao converter para .WEBM. Tente novamente.');}
+      finally{try{vid.pause();vid.src='';if(actx)actx.close();}catch{}btn.disabled=false;btn.textContent=origTxt;}
+    }
+
+    let packRenderGen=0,thumbKeyer=null,thumbCanvas=null,cardLiveVid=null,cardLiveCanvas=null,cardLiveKeyer=null,cardLiveRaf=0;
+    function stopCardPreview(){
+      cancelAnimationFrame(cardLiveRaf);
+      if(cardLiveVid){try{cardLiveVid.pause();cardLiveVid.src='';}catch{}}
+      if(cardLiveCanvas)cardLiveCanvas.remove();
+      document.querySelectorAll('.pack-thumb-img').forEach(img=>img.classList.remove('hidden'));
+    }
+    async function generatePackThumbnails(gen){
+      if(!thumbCanvas){thumbCanvas=document.createElement('canvas');thumbKeyer=createWebGLKeyer(thumbCanvas);}
+      if(!thumbKeyer)return;
+      const imgs=[...document.querySelectorAll('.pack-thumb-img[data-mp4]')];
+      for(const img of imgs){
+        if(gen!==packRenderGen)return;
+        const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.playsInline=true;v.src=img.dataset.mp4;
+        try{
+          await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=rej;setTimeout(rej,7000);});
+          const tSeek=Math.min(1.0,(v.duration||2)*0.25);
+          if(tSeek>0.05){v.currentTime=tSeek;await new Promise(res=>{v.onseeked=res;setTimeout(res,1500);});}
+          if(gen!==packRenderGen)return;
+          const cfg=detectKeyConfig(v);
+          thumbKeyer.render(v,cfg.mode,cfg.thresh,cfg.smooth,cfg.despill,cfg.hideCorner);
+          img.src=thumbCanvas.toDataURL('image/png');
+        }catch{}finally{v.src='';}
+      }
+    }
+    function toggleCardPreview(box,src){
+      const img=box.querySelector('.pack-thumb-img');
+      if(cardLiveCanvas&&cardLiveCanvas.parentElement===box){stopCardPreview();return;}
+      stopCardPreview();
+      if(!cardLiveVid){cardLiveVid=document.createElement('video');cardLiveVid.crossOrigin='anonymous';cardLiveVid.muted=true;cardLiveVid.loop=true;cardLiveVid.playsInline=true;}
+      if(!cardLiveCanvas){cardLiveCanvas=document.createElement('canvas');cardLiveCanvas.className='w-full h-full object-contain pointer-events-none';cardLiveKeyer=createWebGLKeyer(cardLiveCanvas);}
+      if(!cardLiveKeyer)return;
+      if(img)img.classList.add('hidden');
+      box.appendChild(cardLiveCanvas);
+      cardLiveVid.onloadeddata=()=>{
+        const cfg=detectKeyConfig(cardLiveVid);
+        const tick=()=>{if(!cardLiveCanvas||cardLiveCanvas.parentElement!==box)return;cardLiveKeyer.render(cardLiveVid,cfg.mode,cfg.thresh,cfg.smooth,cfg.despill,cfg.hideCorner);cardLiveRaf=requestAnimationFrame(tick);};
+        tick();
+      };
+      cardLiveVid.src=src;cardLiveVid.play().catch(()=>{});
+    }
+
+    function renderClientPackDownloads(){
+      const grid=document.getElementById('clientPackGrid');if(!grid)return;
+      stopCardPreview();const gen=++packRenderGen;
+      const all=(globalCatalog.itens||[]).filter(x=>x.ativo!==false);
+      document.getElementById('sidebarPackBadge').textContent=all.length||'PACK';
+      const items=currentCatFilter==='Todos'?all:all.filter(x=>(x.categoria||'').toLowerCase()===currentCatFilter.toLowerCase());
+      if(!items.length){grid.innerHTML='<div class="col-span-full text-xs text-slate-400 text-center py-8 border border-dashed border-ts-border rounded-2xl">Nenhum efeito nesta categoria ainda.</div>';return;}
+      grid.innerHTML=items.map(it=>{
+        const isMp4=/\.mp4$/i.test(it.arquivo||''),isWebm=/\.webm$/i.test(it.arquivo||''),isVid=isMp4||isWebm;
+        const fname=(it.arquivo||'efeito.webm').split('/').pop(),webmName=fname.replace(/\.mp4$/i,'.webm');
+        const prismLink=`${baseCleanUrl}?fx=${encodeURIComponent(it.arquivo||'')}`;
+        return`<div class="bg-ts-panel border border-ts-border hover:border-pink-500/60 rounded-2xl p-3.5 flex flex-col justify-between gap-3 transition">
+          <div class="space-y-2">
+            <div ${isMp4?`data-preview-mp4="${it.arquivo}"`:''} class="h-44 rounded-xl checkerboard-bg border border-ts-border overflow-hidden flex items-center justify-center relative cursor-pointer">
+              ${isMp4?`<img data-mp4="${it.arquivo}" alt="${it.nome}" class="pack-thumb-img w-full h-full object-contain pointer-events-none" />`:(isWebm?`<video src="${it.arquivo}" muted playsinline loop onclick="this.paused?this.play():this.pause()" class="w-full h-full object-contain cursor-pointer"></video>`:`<div class="text-xs font-bold text-slate-300 px-3 text-center">${fname}</div>`)}
+              ${isMp4?`<span class="absolute bottom-1.5 right-1.5 text-[9px] px-1.5 py-0.5 rounded bg-black/60 text-cyan-300 font-bold pointer-events-none">▶ Tocar</span>`:''}
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2"><span class="text-sm font-black text-white truncate">${it.nome}</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/20 text-cyan-300 font-bold shrink-0">${it.categoria||'VFX'}</span></div>
+              <div class="text-[10px] font-mono text-slate-400 mt-0.5">.WEBM TRANSPARENTE</div>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            ${isMp4?`<button type="button" data-export-mp4="${it.arquivo}" data-export-name="${webmName}" class="export-webm-btn w-full py-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:brightness-110 text-white font-black text-xs text-center uppercase">Baixar (.WEBM)</button>`:`<a href="${it.arquivo}" download="${fname}" target="_blank" class="block w-full py-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:brightness-110 text-white font-black text-xs text-center uppercase">Baixar (.WEBM)</a>`}
+            ${isVid?`<button data-copy-fx="${prismLink}" type="button" class="copy-fx-btn w-full py-1.5 rounded-xl bg-ts-bg border border-cyan-500/40 text-cyan-300 font-bold text-[11px] hover:bg-cyan-500/10">Copiar Link Web (PRISM)</button>`:''}
+          </div>
+        </div>`;
+      }).join('');
+      grid.querySelectorAll('[data-preview-mp4]').forEach(box=>box.addEventListener('click',()=>toggleCardPreview(box,box.dataset.previewMp4)));
+      grid.querySelectorAll('.export-webm-btn').forEach(b=>b.addEventListener('click',()=>exportMp4ToTransparentWebm(b.dataset.exportMp4,b.dataset.exportName,b)));
+      grid.querySelectorAll('.copy-fx-btn').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard?.writeText(b.dataset.copyFx);showToast('Link Web transparente copiado para o PRISM!');}));
+      generatePackThumbnails(gen);
+    }
+
+    document.querySelectorAll('.eb-filter').forEach(b=>b.addEventListener('click',()=>{
+      currentCatFilter=b.dataset.catFilter;
+      document.querySelectorAll('.eb-filter').forEach(x=>{const on=x===b;x.classList.toggle('bg-pink-600',on);x.classList.toggle('text-white',on);x.classList.toggle('bg-ts-card',!on);x.classList.toggle('border',!on);});
+      renderClientPackDownloads();
+    }));
 
     // =========================================================================
     // CHECKOUT PIX QR CODE + POLLING AUTOMÁTICO MERCADO PAGO
