@@ -1172,7 +1172,7 @@
     document.getElementById('chkHideCorner').addEventListener('change',e=>vfxState.hideCorner=e.target.checked?1:0);
     document.getElementById('btnReplay').addEventListener('click',()=>{audioEngine.ensureInit();const v=document.getElementById('userUploadedVideo');if(vfxState.hasVideo){v.currentTime=0;vfxState.playing=true;v.play().catch(()=>{});}});
     document.getElementById('btnPlayPause').addEventListener('click',()=>{audioEngine.ensureInit();vfxState.playing=!vfxState.playing;document.getElementById('playPauseLabel').textContent=vfxState.playing?'Pausar':'Reproduzir';const v=document.getElementById('userUploadedVideo');if(vfxState.hasVideo){if(vfxState.playing)v.play().catch(()=>{});else v.pause();}});
-    const detectedMime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp9','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+    const detectedMime=['video/webm;codecs=vp8,opus','video/webm;codecs=vp8','video/webm;codecs=vp9,opus','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
     document.getElementById('codecStatusLabel').textContent=detectedMime?`Codec: ${detectedMime}`:'WebM indisponível';
     document.getElementById('btnRecordWebm').addEventListener('click',()=>{
       if(!vfxState.hasVideo||vfxState.recording||!detectedMime)return showToast('Selecione um vídeo primeiro.');
