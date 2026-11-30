@@ -10,6 +10,11 @@ function signClientToken(user, exp, plan) {
 }
 
 module.exports = async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.status(200).end();
+
   const token = process.env.MP_ACCESS_TOKEN;
   const paymentId = req.query.payment_id;
   if (!token) return res.status(500).json({ error: 'MP_ACCESS_TOKEN ausente' });
