@@ -1,55 +1,59 @@
+const crypto = require('crypto');
+
 module.exports = async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
 
   const token = process.env.MP_ACCESS_TOKEN;
   if (!token) return res.status(500).json({ error: 'MP_ACCESS_TOKEN não configurado na Vercel' });
 
   try {
-    const { tiktokUser, productId } = req.body || {};
+    const { tiktokUser, email } = req.body || {};
     let user = String(tiktokUser || '').trim();
     if (!user) return res.status(400).json({ error: 'Informe seu @ do TikTok' });
     if (!user.startsWith('@')) user = '@' + user;
 
-    // Preços definidos SOMENTE no servidor (segurança contra fraude)
-    const CATALOG = {
-      pro_lancamento: { title: 'TIK SCAN PRO — Assinatura Lançamento (50 Primeiros)', price: 29.00, days: 30, plan: 'PRO Lançamento' },
-      pack_vip: { title: 'Pack Completo VFX 3D + Molduras (.WEBM Transparente)', price: 97.00, days: 'vitalicio', plan: 'Pack VIP' }
-    };
+    const cleanEmail = String(email || '').trim();
+    const payerEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
+      ? cleanEmail
+      : 'cliente@tikscanpro.com';
 
-    const item = CATALOG[productId] || CATALOG.pro_lancamento;
-    const proto = req.headers['x-forwarded-proto'] || 'https';
-    const host = req.headers['x-forwarded-host'] || req.headers.host;
-    const baseUrl = `${proto}://${host}`;
+    const idemKey = crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-    const mpRes = await fetch('https://api.mercadopago.com/checkout/preferences', {
+    const mpRes = await fetch('https://api.mercadopago.com/v1/payments', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'X-Idempotency-Key': idemKey
       },
       body: JSON.stringify({
-        items: [{
-          title: item.title,
-          quantity: 1,
-          currency_id: 'BRL',
-          unit_price: item.price
-        }],
-        external_reference: JSON.stringify({ user, productId: productId || 'pro_lancamento', days: item.days, plan: item.plan }),
-        back_urls: {
-          success: `${baseUrl}/?mp_retorno=approved`,
-          pending: `${baseUrl}/?mp_retorno=pending`,
-          failure: `${baseUrl}/?mp_retorno=failure`
-        },
-        auto_return: 'approved'
+        transaction_amount: 29.99,
+        description: `TIK SCAN PRO (Lançamento) - ${user}`,
+        payment_method_id: 'pix',
+        external_reference: JSON.stringify({ user, plan: 'PRO Lançamento', days: 30 }),
+        payer: { email: payerEmail }
       })
     });
 
     const data = await mpRes.json();
-    if (!mpRes.ok || !data.init_point) {
-      return res.status(500).json({ error: data.message || 'Erro ao criar checkout no Mercado Pago' });
+    const td = data?.point_of_interaction?.transaction_data;
+    if (!mpRes.ok || !td?.qr_code) {
+      return res.status(mpRes.status || 500).json({
+        error: data?.message || data?.cause?.[0]?.description || 'Erro ao gerar Pix no Mercado Pago.'
+      });
     }
 
-    return res.status(200).json({ init_point: data.init_point });
+    return res.status(200).json({
+      payment_id: data.id,
+      qr_code: td.qr_code,
+      qr_code_base64: td.qr_code_base64
+    });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
