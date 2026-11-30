@@ -530,6 +530,7 @@
 
   <video id="userUploadedVideo" loop playsinline style="position:fixed;left:-9999px;top:0;width:16px;height:16px;opacity:0.001;pointer-events:none;"></video>
   <div id="toastBox" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 fixed bottom-5 right-5 z-50 bg-ts-card border border-cyan-400/60 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl"><span id="toastText">Pronto!</span></div>
+  
   <script type="module">
     import * as THREE from 'three';
 
@@ -580,7 +581,7 @@
 
     // MOTOR WEBGL COMPARTILHADO (CHROMA VERDE + DESPILL / LUMA PRETO / OCULTA MARCA CANTO)
     const FX_VS=`attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}`;
-    const FX_FS=`precision mediump float;uniform sampler2D uTex;uniform int uMode;uniform float uThreshold;uniform float uSmooth;uniform float uDespill;uniform int uHideCorner;varying vec2 vUv;void main(){vec4 tex=texture2D(uTex,vUv);float alpha=tex.a;if(uMode==1){float rb=max(tex.r,tex.b);float gd=tex.g-rb;alpha=1.0-smoothstep(uThreshold,uThreshold+uSmooth,gd);if(tex.g>rb&&uDespill>0.0){tex.g=mix(tex.g,rb,clamp(gd*4.5,0.0,1.0)*uDespill);}}else if(uMode==2){float luma=dot(tex.rgb,vec3(0.299,0.587,0.114));alpha=smoothstep(uThreshold,uThreshold+uSmooth,luma);}if(uHideCorner==1){float mx=smoothstep(0.91,0.94,vUv.x);float my=1.0-smoothstep(0.04,0.07,vUv.y);alpha*=(1.0-mx*my);}gl_FragColor=vec4(tex.rgb,alpha);}`;
+    const FX_FS=`precision mediump float;uniform sampler2D uTex;uniform int uMode;uniform float uThreshold;uniform float uSmooth;uniform float uDespill;uniform int uHideCorner;varying vec2 vUv;void main(){vec4 tex=texture2D(uTex,vUv);float alpha=tex.a;if(uMode==1){float rb=max(tex.r,tex.b);float gd=tex.g-rb;alpha=1.0-smoothstep(uThreshold,uThreshold+uSmooth,gd);if(tex.g>rb&&uDespill>0.0){tex.g=mix(tex.g,rb,clamp(gd*4.5,0.0,1.0)*uDespill);}}else if(uMode==2){float luma=max(tex.r,max(tex.g,tex.b));alpha=smoothstep(uThreshold,uThreshold+uSmooth,luma);}if(uHideCorner==1){float mx=smoothstep(0.91,0.94,vUv.x);float my=1.0-smoothstep(0.04,0.07,vUv.y);alpha*=(1.0-mx*my);}gl_FragColor=vec4(tex.rgb,alpha);}`;
     function createWebGLKeyer(canvas){
       const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,preserveDrawingBuffer:true});
       if(!gl)return null;
@@ -620,7 +621,7 @@
           mode=greens>=2?1:(darks>=2?2:0);
         }catch{mode=1;}
       }
-      if(mode===2){thresh=0.075;smooth=0.11;despill=0.0;}
+      if(mode===2){thresh=0.035;smooth=0.065;despill=0.0;}
       return{mode,thresh,smooth,despill,hideCorner:1};
     }
 
@@ -1139,7 +1140,7 @@
       videoShaderMat=new THREE.ShaderMaterial({
         uniforms:{uTex:{value:videoTex},uMode:{value:vfxState.keyMode},uThreshold:{value:vfxState.keyThresh},uSmooth:{value:vfxState.keySmooth},uDespill:{value:vfxState.keyDespill},uHideCorner:{value:vfxState.hideCorner}},
         vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-        fragmentShader:`uniform sampler2D uTex;uniform int uMode;uniform float uThreshold;uniform float uSmooth;uniform float uDespill;uniform int uHideCorner;varying vec2 vUv;void main(){vec4 tex=texture2D(uTex,vUv);float alpha=tex.a;if(uMode==1){float rb=max(tex.r,tex.b);float gd=tex.g-rb;alpha=1.0-smoothstep(uThreshold,uThreshold+uSmooth,gd);if(tex.g>rb&&uDespill>0.0){tex.g=mix(tex.g,rb,clamp(gd*4.5,0.0,1.0)*uDespill);}}else if(uMode==2){alpha=smoothstep(uThreshold,uThreshold+uSmooth,dot(tex.rgb,vec3(0.299,0.587,0.114)));}if(uHideCorner==1){float mx=smoothstep(0.91,0.94,vUv.x);float my=1.0-smoothstep(0.04,0.07,vUv.y);alpha*=(1.0-mx*my);}gl_FragColor=vec4(tex.rgb,alpha);}`,
+        fragmentShader:`uniform sampler2D uTex;uniform int uMode;uniform float uThreshold;uniform float uSmooth;uniform float uDespill;uniform int uHideCorner;varying vec2 vUv;void main(){vec4 tex=texture2D(uTex,vUv);float alpha=tex.a;if(uMode==1){float rb=max(tex.r,tex.b);float gd=tex.g-rb;alpha=1.0-smoothstep(uThreshold,uThreshold+uSmooth,gd);if(tex.g>rb&&uDespill>0.0){tex.g=mix(tex.g,rb,clamp(gd*4.5,0.0,1.0)*uDespill);}}else if(uMode==2){alpha=smoothstep(uThreshold,uThreshold+uSmooth,max(tex.r,max(tex.g,tex.b)));}if(uHideCorner==1){float mx=smoothstep(0.91,0.94,vUv.x);float my=1.0-smoothstep(0.04,0.07,vUv.y);alpha*=(1.0-mx*my);}gl_FragColor=vec4(tex.rgb,alpha);}`,
         transparent:true,depthWrite:false
       });
       stageGroup.add(new THREE.Mesh(new THREE.PlaneGeometry(pW,pH),videoShaderMat));
