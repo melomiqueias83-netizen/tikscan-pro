@@ -366,8 +366,171 @@
           <div id="ovSub-notif" class="ov-sub-panel hidden space-y-4">
             <div class="flex flex-wrap gap-2"><button data-notif-type="follow" class="notif-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Novo Seguidor</button><button data-notif-type="slim" class="notif-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-ts-card border border-ts-border">Seguidor Slim</button><button data-notif-type="heartme" class="notif-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-ts-card border border-ts-border">HeartMe</button><button data-notif-type="strong" class="notif-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-ts-card border border-ts-border">Strong On</button></div>
             <div class="bg-ts-panel border border-ts-border rounded-2xl p-5 space-y-3"><div class="flex justify-between"><h2 class="text-base font-bold">Notificações OBS</h2><div class="flex gap-2"><button id="btnTestNotif" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold">Testar</button><button data-clean="notif" class="btn-open-clean px-3 py-1.5 rounded-lg bg-cyan-600 text-xs font-bold">Overlay Limpo</button></div></div><div id="previewNotifContainer" class="min-h-[160px] rounded-xl border border-ts-border p-4 flex items-center justify-center checkerboard-bg"></div></div>
-            <div class="bg-ts-panel border border-t
-<script type="module">
+            <div class="bg-ts-panel border border-ts-border rounded-2xl p-4 grid grid-cols-1 md:grid-cols-3 gap-3"><input id="inputNotifMsg" type="text" value="Obrigado por seguir!" class="bg-ts-bg border border-ts-border rounded-lg px-3 py-1.5 text-xs" /><div class="flex items-center gap-2"><input id="colorNotif" type="color" value="#22c55e" /><span id="notifColorHex" class="text-xs font-mono">#22C55E</span></div><input id="inputStrongMin" type="number" value="500" class="bg-ts-bg border border-ts-border rounded-lg px-3 py-1.5 text-xs" /><div class="md:col-span-3 flex gap-2"><input id="obsUrlNotif" readonly class="flex-1 bg-ts-bg border border-ts-border rounded-lg px-3 py-1.5 text-xs font-mono text-cyan-300" /><button data-copy="obsUrlNotif" class="copy-btn px-3 py-1.5 rounded-lg bg-ts-card border border-ts-border text-xs font-bold">Copiar</button></div></div>
+          </div>
+        </section>
+
+        <!-- 4. CONEXÃO -->
+        <section id="tab-conexao" class="tab-panel hidden max-w-xl mx-auto p-6">
+          <div class="bg-ts-panel border border-ts-border rounded-2xl p-6 space-y-4 text-center shadow-2xl">
+            <h2 class="text-lg font-black text-white">Conexão TikTok Live &amp; Bridge WS</h2>
+            <div class="bg-ts-bg border border-ts-border rounded-xl p-3 flex items-center justify-between text-left">
+              <div><div id="connCardUser" class="text-sm font-bold text-white">@cliente</div><div id="connCardStatus" class="text-[11px] font-bold text-amber-400">● PRONTO</div></div>
+              <button id="btnDisconnect" type="button" class="text-xs text-slate-400 px-2">✕</button>
+            </div>
+            <input id="inputTiktokUser" type="text" value="@live_demo" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-2.5 text-sm text-white font-semibold" />
+            <button id="btnConnectUser" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold">Atualizar @usuário</button>
+            <div class="grid grid-cols-2 gap-2"><span id="connStatusPill" class="py-2 px-3 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-bold">● WS: Offline</span><button id="btnConnectWs" type="button" class="py-2 px-3 rounded-xl bg-ts-card border border-ts-border text-xs font-bold text-white">Conectar Bridge WS</button></div>
+            <input id="inputWsUrl" type="text" value="ws://localhost:8081" class="w-full bg-ts-bg border border-ts-border rounded-lg px-3 py-1.5 text-xs font-mono text-white" />
+            <button id="btnClearAllLive" type="button" class="w-full py-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 font-bold text-xs">Limpar Rankings</button>
+          </div>
+        </section>
+
+        <!-- 5. SOUND ALERTS / VOICE BOT -->
+        <section id="tab-tts" class="tab-panel hidden max-w-4xl mx-auto p-4 lg:p-6 space-y-4">
+          <div class="bg-ts-panel border border-ts-border rounded-2xl p-5 space-y-4"><div class="flex justify-between"><h2 class="text-base font-bold">Voice Bot (TTS PT-BR)</h2><label class="flex items-center gap-2 text-xs font-bold text-emerald-300"><input id="chkTtsEnabled" type="checkbox" checked /> ATIVADO</label></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><select id="selTtsVoice" class="bg-ts-bg border border-ts-border rounded-lg px-3 py-2 text-xs"></select><input id="inputTtsPrefix" type="text" value="!tts" class="bg-ts-bg border border-ts-border rounded-lg px-3 py-2 text-xs font-mono" /><div><div class="flex justify-between text-xs"><span>Volume</span><span id="ttsVolVal">100%</span></div><input id="rangeTtsVol" type="range" min="10" max="100" value="100" class="w-full" /></div><div><div class="flex justify-between text-xs"><span>Velocidade</span><span id="ttsRateVal">1.2x</span></div><input id="rangeTtsRate" type="range" min="0.6" max="2.0" step="0.1" value="1.2" class="w-full" /></div></div><div class="flex gap-2"><input id="inputTtsTestMsg" type="text" value="!tts Salve galera! Bora bater a meta da live!" class="flex-1 bg-ts-bg border border-ts-border rounded-lg px-3 py-2 text-xs" /><button id="btnTestTts" type="button" class="px-4 py-2 rounded-lg bg-blue-600 text-xs font-bold">Testar Voz</button></div></div>
+        </section>
+
+        <!-- 6. INTEGRAÇÕES & GUIA -->
+        <section id="tab-guia" class="tab-panel hidden max-w-5xl mx-auto p-4 lg:p-6 space-y-4">
+          <div class="bg-ts-panel border border-ts-border rounded-2xl p-5 space-y-2">
+            <h2 class="text-xl font-black text-white">Guia Rápido: TikTok LIVE Studio, OBS Studio e PRISM Live</h2>
+            <p class="text-xs text-slate-300">Os arquivos <strong>.WEBM</strong> do Effect Battle já vão recortados com fundo transparente. Escolha abaixo onde você faz suas lives:</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-ts-panel border border-ts-border rounded-2xl p-5 space-y-2.5">
+              <div class="text-sm font-black text-cyan-300">1. TikTok LIVE Studio (PC)</div>
+              <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+                <li>Em <strong>Effect Battle</strong>, clique em <strong>Baixar (.WEBM)</strong> no efeito desejado.</li>
+                <li>No TikTok LIVE Studio: <strong>Adicionar fonte → Vídeo</strong> (ou <strong>Imagem</strong> para molduras .PNG).</li>
+                <li>Selecione o arquivo baixado — ele já entra transparente sobre sua câmera!</li>
+                <li>Para alertas automáticos, adicione uma fonte <strong>Link / Navegador</strong> com o link da aba <strong>Events → Tela de Sobreposição</strong>.</li>
+              </ol>
+            </div>
+            <div class="bg-ts-panel border border-ts-border rounded-2xl p-5 space-y-2.5">
+              <div class="text-sm font-black text-emerald-300">2. OBS Studio (PC)</div>
+              <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+                <li>Clique em <strong>+ → Fonte de Mídia</strong> e escolha o <strong>.WEBM</strong> baixado.</li>
+                <li>Marque <strong>"Reiniciar reprodução quando a fonte ficar ativa"</strong> e <strong>"Desligar fonte quando não visível (Shutdown source)"</strong> para economizar memória.</li>
+                <li>Para Rankings e Triggers automáticos, use <strong>+ → Navegador</strong> com os links copiados do painel.</li>
+              </ol>
+            </div>
+            <div class="bg-ts-panel border border-ts-border rounded-2xl p-5 space-y-2.5">
+              <div class="text-sm font-black text-pink-400">3. PRISM Live Studio (Android / PC)</div>
+              <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+                <li>No <strong>PRISM Android</strong>, use <strong>My Studio → Widget → Web</strong> (até 4 widgets na tela).</li>
+                <li>Em <strong>Effect Battle</strong>, toque em <strong>Link Web (PRISM)</strong> e cole lá — assim o efeito entra transparente na câmera do celular!</li>
+                <li>Molduras <strong>.PNG</strong> entram em <strong>My Studio → Media</strong>.</li>
+                <li>Para transmitir ao TikTok pelo PRISM, conecte sua chave em <strong>Custom RTMP</strong> (ou use Câmera Virtual no PC).</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN 1: PUBLICAR PACK GLOBAL -->
+        <section id="tab-admpack" class="tab-panel hidden max-w-5xl mx-auto p-4 lg:p-6 space-y-4">
+          <div class="bg-ts-panel border border-emerald-500/40 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-3">
+              <div><h2 class="text-base font-black text-emerald-300">Publicar Effect Battle Global (Visível para Compradores)</h2><p class="text-xs text-slate-400">Suba os vídeos na pasta pack/ do GitHub, escolha a categoria (X2, X3, Luva, Tap, Batalha 3D, Molduras) e clique em Publicar.</p></div>
+              <div class="flex gap-2">
+                <button id="btnAdminPublishCatalog" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-xs">Publicar para Clientes</button>
+                <button id="btnAdminDownloadCatalog" type="button" class="px-3 py-2 rounded-xl bg-ts-card border border-ts-border text-xs font-bold text-white">Baixar catalogo.json</button>
+              </div>
+            </div>
+            <div class="bg-ts-bg border border-ts-border rounded-xl p-3 space-y-1.5">
+              <label class="block text-[11px] font-bold text-cyan-300">Vídeo Comercial da Vitrine:</label>
+              <input id="admComercialUrl" type="text" value="pack/comercial.webm" class="w-full bg-ts-panel border border-ts-border rounded-lg px-3 py-1.5 text-xs font-mono text-white" />
+            </div>
+            <div class="bg-ts-bg border border-ts-border rounded-xl p-3 grid grid-cols-1 sm:grid-cols-5 gap-2">
+              <input id="admNewPackName" type="text" placeholder="Nome (ex: X2 Cromado)" class="bg-ts-panel border border-ts-border rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              <select id="admNewPackCat" class="bg-ts-panel border border-ts-border rounded-lg px-2 py-1.5 text-xs text-white"><option value="Batalha 3D">Batalha 3D</option><option value="X2">X2</option><option value="X3">X3</option><option value="Luva">Luva</option><option value="Tap">Tap</option><option value="Molduras">Molduras</option></select>
+              <input id="admNewPackFile" type="text" placeholder="pack/x2-cromado.webm" class="bg-ts-panel border border-ts-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-white" />
+              <input id="admNewPackFmt" type="text" value="WEBM Transparente" class="bg-ts-panel border border-ts-border rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              <button id="btnAdmAddPackItem" type="button" class="py-1.5 rounded-lg bg-blue-600 text-xs font-bold text-white">+ Adicionar</button>
+            </div>
+            <div id="adminCatalogList" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- ADMIN 2: ESTÚDIO CHROMA (.WEBM) -->
+        <section id="tab-vfx" class="tab-panel hidden lg:h-full flex flex-col lg:flex-row">
+          <aside class="w-full lg:w-[37%] lg:min-w-[340px] border-b lg:border-b-0 lg:border-r border-ts-border bg-ts-panel lg:overflow-y-auto p-4 space-y-4">
+            <section class="p-3.5 rounded-xl bg-gradient-to-b from-emerald-950/45 to-ts-card border-2 border-emerald-500/60 space-y-3">
+              <div class="flex justify-between items-center"><span class="text-xs font-black text-emerald-300">Converter Vídeo para .WEBM Transparente</span><span class="text-[9px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-bold">1:1</span></div>
+              <label class="block w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-xs text-center cursor-pointer">
+                Selecionar Vídeo (.MP4 / .WEBM)
+                <input id="inputVideoFile" type="file" accept="video/*" class="hidden" />
+              </label>
+              <div class="flex items-center gap-2">
+                <label class="flex-1 py-1.5 px-2 rounded-lg bg-ts-bg border border-ts-border text-[11px] font-bold text-center cursor-pointer">Trocar Áudio (.MP3)<input id="inputAudioFile" type="file" accept="audio/*" class="hidden" /></label>
+                <button id="btnClearAudio" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-ts-bg border border-ts-border text-[10px]">Áudio Original</button>
+              </div>
+              <div id="mediaStatusLabel" class="text-[10px] text-emerald-200/80 truncate">Nenhum vídeo selecionado.</div>
+              <div class="grid grid-cols-2 gap-2 items-center">
+                <select id="selKeyMode" class="bg-ts-bg border border-ts-border rounded-lg px-2 py-1 text-[11px] text-white"><option value="1">Fundo Verde (Chroma)</option><option value="2">Fundo Preto (Luma)</option><option value="0">Sem Corte</option></select>
+                <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer"><input id="chkHideCorner" type="checkbox" checked /><span>Ocultar Marca Canto</span></label>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><div class="flex justify-between text-[9px] text-slate-400"><span>Corte</span><span id="keyThreshVal">0.08</span></div><input id="rangeKeyThresh" type="range" min="0.01" max="0.45" step="0.01" value="0.08" class="w-full" /></div>
+                <div><div class="flex justify-between text-[9px] text-slate-400"><span>Suave</span><span id="keySmoothVal">0.14</span></div><input id="rangeKeySmooth" type="range" min="0.02" max="0.40" step="0.01" value="0.14" class="w-full" /></div>
+                <div><div class="flex justify-between text-[9px] text-slate-400"><span>Despill</span><span id="keyDespillVal">0.90</span></div><input id="rangeKeyDespill" type="range" min="0.00" max="1.00" step="0.05" value="0.90" class="w-full" /></div>
+              </div>
+            </section>
+            <section class="p-3 rounded-xl bg-ts-card/70 border border-ts-border space-y-2">
+              <div class="flex justify-between text-xs font-bold uppercase text-slate-300"><span>Rascunhos Locais</span><span id="packCountBadge" class="text-cyan-400 font-mono">0</span></div>
+              <div id="savedPackList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+            </section>
+          </aside>
+
+          <div class="w-full lg:w-[63%] flex-1 flex flex-col bg-[#06080d] overflow-hidden">
+            <div class="p-3 border-b border-ts-border bg-ts-panel/60 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <button id="btnReplay" type="button" class="px-3 py-1.5 rounded-lg bg-ts-card border border-ts-border text-xs font-bold">Reiniciar</button>
+                <button id="btnPlayPause" type="button" class="px-3 py-1.5 rounded-lg bg-ts-card border border-ts-border text-xs font-bold"><span id="playPauseLabel">Pausar</span></button>
+                <div class="hidden sm:flex items-center gap-2 bg-ts-bg px-2.5 py-1 rounded-lg border border-ts-border"><span class="text-[11px] font-mono text-cyan-400" id="timeDisplay">0.00s</span><div class="w-20 h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="timelineProgress" class="h-full bg-cyan-400 w-0"></div></div><span class="text-[11px] font-mono text-slate-400" id="totalDurDisplay">0.00s</span></div>
+              </div>
+              <button id="btnRecordWebm" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 text-white font-extrabold text-xs">
+                <span id="recBtnText">Baixar (.webm) Transparente</span>
+              </button>
+            </div>
+            <div class="flex-1 p-4 flex items-center justify-center overflow-hidden relative">
+              <div class="relative h-[56vh] lg:h-full max-h-[66vh] aspect-[9/16] rounded-2xl overflow-hidden border-2 border-ts-border checkerboard-bg flex items-center justify-center">
+                <canvas id="vfxCanvas" width="1080" height="1920" class="w-full h-full block"></canvas>
+                <div id="emptyStageOverlay" class="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center text-xs text-slate-300 bg-black/35">Envie um vídeo ao lado para recortar o fundo e baixar em .WEBM transparente.</div>
+                <div id="recordingOverlayBadge" class="hidden pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 bg-black/80 border border-rose-500 px-3 py-1 rounded-full text-xs font-mono font-bold text-white">REC 0.0s</div>
+              </div>
+            </div>
+            <div class="px-4 py-1.5 border-t border-ts-border text-[11px] text-slate-400 flex justify-between"><span>1080×1920 Alpha</span><span id="codecStatusLabel" class="font-mono text-slate-500"></span></div>
+          </div>
+        </section>
+
+        <!-- ADMIN 3: LINKS VIP -->
+        <section id="tab-admlinks" class="tab-panel hidden max-w-4xl mx-auto p-4 lg:p-6 space-y-4">
+          <div class="bg-ts-panel border border-ts-border rounded-2xl p-5 space-y-4">
+            <h2 class="text-base font-black text-amber-300">Gerar Link VIP Grátis (Influenciadores)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="admClientUser" type="text" placeholder="@influenciador" class="bg-ts-bg border border-ts-border rounded-lg px-3 py-2 text-xs text-white font-semibold" />
+              <select id="admClientPlan" class="bg-ts-bg border border-ts-border rounded-lg px-3 py-2 text-xs text-white"><option value="Influenciador VIP">Influenciador VIP</option><option value="PRO Mensal">PRO Mensal</option><option value="Teste Parceria">Teste Parceria</option></select>
+              <select id="admClientDays" class="bg-ts-bg border border-ts-border rounded-lg px-3 py-2 text-xs text-white"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="vitalicio">Vitalício</option></select>
+            </div>
+            <input id="admClientWs" type="text" placeholder="Bridge WS opcional (wss://...)" class="w-full bg-ts-bg border border-ts-border rounded-lg px-3 py-1.5 text-xs text-white font-mono" />
+            <button id="btnAdminCreateClient" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-xs uppercase">Gerar Link Exclusivo</button>
+            <div class="flex justify-between text-xs font-bold text-slate-400"><span>Cadastrados</span><span id="admCountBadge">0</span></div>
+            <div id="admClientList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            <div class="bg-ts-bg border border-ts-border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-300">Alterar Senha Admin:</span>
+              <div class="flex gap-2"><input id="admNewPassInput" type="password" placeholder="Nova senha..." class="bg-ts-panel border border-ts-border rounded-lg px-3 py-1 text-xs text-white" /><button id="btnAdminChangePass" type="button" class="px-3 py-1 rounded-lg bg-blue-600 text-xs font-bold text-white">Salvar</button></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <video id="userUploadedVideo" loop playsinline style="position:fixed;left:-9999px;top:0;width:16px;height:16px;opacity:0.001;pointer-events:none;"></video>
+  <div id="toastBox" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 fixed bottom-5 right-5 z-50 bg-ts-card border border-cyan-400/60 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl"><span id="toastText">Pronto!</span></div>
+  <script type="module">
     import * as THREE from 'three';
 
     const API_BASE = window.location.hostname.includes('vercel.app') ? '' : 'https://tikscan-pro.vercel.app';
@@ -1055,4 +1218,4 @@
     }
   </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                                           </html>
+</html>
