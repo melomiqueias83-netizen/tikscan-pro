@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const PRICE = 99.00;
+const PRICE = 00.09;
 
 async function getAuthenticatedUser(req) {
   const auth = req.headers.authorization || '';
