@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
     if (pay.status !== 'approved') return res.status(200).json({ approved: false, status: pay.status });
     const meta = pay.metadata || {};
     const amount = Number(pay.transaction_amount);
-    if (Math.abs(amount - 99.00) > 0.009 || meta.supabase_user_id !== user.id || meta.plan !== 'TIK SCAN PRO') {
+    if (Math.abs(amount - 00.09) > 0.009 || meta.supabase_user_id !== user.id || meta.plan !== 'TIK SCAN PRO') {
       return res.status(403).json({ approved: false, error: 'O pagamento não corresponde a esta conta ou ao valor atual do plano.' });
     }
     const tiktokUser = String(meta.tiktok_user || '').trim();
