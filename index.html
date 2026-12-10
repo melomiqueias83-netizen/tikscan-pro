@@ -41,6 +41,22 @@
     .frame-gold{box-shadow:0 0 18px rgba(250,204,21,.65);border:3px solid #facc15}.frame-silver{box-shadow:0 0 15px rgba(148,163,184,.65);border:3px solid #cbd5e1}
     .frame-bronze{box-shadow:0 0 14px rgba(217,119,6,.6);border:3px solid #d97706}.frame-crystal{box-shadow:0 0 22px rgba(56,189,248,.85);border:3.5px solid #38bdf8}
     .frame-games{box-shadow:0 0 18px #ec4899,0 0 26px #00f0ff;border:3px solid #00f0ff;outline:2px dashed #ec4899;outline-offset:2px}
+
+    /* TIK SCAN PRO — dashboard premium */
+    .ts-dashboard{max-width:1600px;margin:0 auto;padding:24px;color:#eef5ff}
+    .ts-dash-card{background:linear-gradient(145deg,rgba(17,26,43,.96),rgba(9,14,25,.98));border:1px solid rgba(91,119,164,.22);border-radius:18px;box-shadow:0 16px 38px rgba(0,0,0,.20)}
+    .ts-dash-muted{color:#91a1bb}.ts-dash-kpi{position:relative;overflow:hidden;min-height:132px;padding:18px}
+    .ts-dash-kpi:after{content:"";position:absolute;width:120px;height:120px;right:-42px;top:-48px;border-radius:50%;background:var(--glow,rgba(0,240,255,.12));filter:blur(7px)}
+    .ts-dash-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 20%,rgba(103,80,255,.24),transparent 38%),radial-gradient(ellipse at 95% 85%,rgba(255,31,142,.17),transparent 35%),linear-gradient(115deg,#101a2d,#0b1020 65%,#111329);border:1px solid rgba(0,210,255,.25);border-radius:22px;padding:26px;box-shadow:0 18px 55px rgba(0,0,0,.3)}
+    .ts-dash-gradient{background:linear-gradient(100deg,#00e5ff,#5685ff 55%,#e83bb8);color:#04111d}
+    .ts-dash-action{border:1px solid rgba(106,143,198,.28);background:rgba(18,29,48,.78);border-radius:12px;padding:11px 13px;color:#dceaff;font-size:12px;font-weight:800;transition:.18s}
+    .ts-dash-action:hover{border-color:#00dfff;background:rgba(0,210,255,.09);transform:translateY(-1px)}
+    .ts-dash-action:disabled{opacity:.42;cursor:not-allowed;transform:none}
+    .ts-dash-effect{background:linear-gradient(145deg,#17243a,#0c1424);border:1px solid rgba(105,133,184,.2);border-radius:14px;padding:14px;min-height:112px}
+    .ts-dash-tag{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(0,220,255,.25);color:#67eaff;background:rgba(0,220,255,.08);border-radius:999px;padding:4px 8px}
+    .ts-dash-nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;color:#aebbd0;font-size:12px;font-weight:700;width:100%;text-align:left}
+    .ts-dash-nav:hover{background:#17243a;color:white}.ts-dash-nav.active{background:linear-gradient(100deg,rgba(0,157,255,.24),rgba(91,75,255,.16));border:1px solid rgba(0,204,255,.28);color:#fff}
+    @media(max-width:900px){.ts-dashboard{padding:14px}.ts-dash-hero{padding:20px}.ts-dash-hero-grid{grid-template-columns:1fr!important}.ts-dash-live{max-width:none!important}}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -62,7 +78,7 @@
       <div class="text-xs font-black uppercase tracking-widest text-rose-400">Acesso Restrito</div>
       <h2 class="text-xl font-black text-white">Link Expirado ou Inválido</h2>
       <p id="accessBlockedReason" class="text-xs text-slate-400">Adquira seu acesso PRO ou solicite um novo link.</p>
-      <a href="?" class="block w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold text-xs uppercase">Ir para Oferta PRO (R$ 29,99)</a>
+      <a href="?" class="block w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold text-xs uppercase">Voltar para o TIK SCAN PRO</a>
     </div>
   </div>
 
@@ -90,15 +106,27 @@
           <div class="text-[10px] text-cyan-400 font-semibold">Overlay para TikTok Live &amp; Effect Battle</div>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <a href="#checkoutBox" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-500 to-blue-600 text-white text-xs font-extrabold">Assinar PRO</a>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="#publicPromoVideo" class="hidden sm:inline text-xs font-bold text-slate-300 hover:text-cyan-300">Efeitos 3D</a>
+        <a href="#checkoutBox" class="hidden sm:inline text-xs font-bold text-slate-300 hover:text-cyan-300">Programa de Afiliados</a>
+        <a href="#checkoutBox" class="px-3 py-2 rounded-lg bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 text-slate-950 text-xs font-black">Liberar Acesso</a>
         <button id="btnOpenAdminGate" type="button" class="px-2.5 py-1.5 rounded-lg bg-ts-card border border-ts-border text-[11px] font-bold text-slate-400 hover:text-white">Admin</button>
       </div>
     </header>
 
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-10 space-y-10 pb-24">
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-        <div class="lg:col-span-5 flex justify-center">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-10 space-y-10 pb-24">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div class="lg:col-span-4 space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.18em] text-cyan-300">Transmita • Engaje • Conquiste</div>
+          <h1 class="text-3xl sm:text-4xl xl:text-5xl font-black leading-[1.05] text-white">Efeitos 3D de Batalha PK e <span class="bg-gradient-to-r from-cyan-300 via-blue-400 to-fuchsia-400 bg-clip-text text-transparent">Overlays Automáticos</span> na sua Live</h1>
+          <p class="text-sm leading-relaxed text-slate-300">Transforme suas batalhas ao vivo com efeitos visuais, alertas e ferramentas de engajamento em um só painel.</p>
+          <div class="grid grid-cols-1 gap-2 text-xs font-semibold text-slate-200">
+            <div class="rounded-xl border border-ts-border bg-ts-panel/80 p-3"><span class="mr-2 text-cyan-300">◆</span>Celular: compatível com PRISM Live Studio</div>
+            <div class="rounded-xl border border-ts-border bg-ts-panel/80 p-3"><span class="mr-2 text-fuchsia-300">◆</span>PC: OBS Studio e TikTok Live Studio</div>
+            <div class="rounded-xl border border-ts-border bg-ts-panel/80 p-3"><span class="mr-2 text-amber-300">◆</span>Rankings, alertas e efeitos para suas batalhas</div>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex justify-center">
           <div class="relative w-full max-w-[300px] aspect-[9/16] rounded-3xl overflow-hidden border-2 border-cyan-400/50 bg-ts-panel shadow-[0_0_45px_rgba(0,240,255,0.18)]">
             <video id="publicPromoVideo" playsinline controls loop class="w-full h-full object-cover bg-black"></video>
             <div id="publicPromoFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-ts-panel to-ts-bg">
@@ -109,55 +137,51 @@
           </div>
         </div>
 
-        <div id="checkoutBox" class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-black uppercase tracking-wider">
-            Lançamento Exclusivo • 50 Primeiras Vagas
+        <div id="checkoutBox" class="lg:col-span-4 space-y-4">
+          <div class="rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/10 via-ts-panel to-fuchsia-500/10 p-5 shadow-2xl">
+            <div class="mb-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-300">Sua conta TIK SCAN PRO</div>
+            <h2 class="text-2xl font-black leading-tight text-white">Entre para liberar seu acesso</h2>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">Crie sua conta gratuita ou entre. A contratação PRO e os pagamentos serão vinculados à sua conta autenticada.</p>
           </div>
+          <div class="bg-ts-panel border border-cyan-500/40 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
 
-          <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-            Efeitos 3D de Batalha e <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-500">Overlays Automáticos</span> na sua Live
-          </h1>
-
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Tenha o painel completo com <strong>Effect Battle (.WEBM Transparente)</strong>, gatilhos automáticos de <strong>X2 / X3 / Luva / HeartMe</strong>, Rankings, Voice Bot e Guia para TikTok Studio, OBS e PRISM.
-          </p>
-
-          <div class="bg-ts-panel border-2 border-cyan-500/60 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
-            <div class="flex flex-wrap items-end justify-between gap-3 border-b border-ts-border pb-4">
-              <div>
-                <div class="text-xs font-bold uppercase text-cyan-400">Plano Único Lançamento • PRO + Effect Battle</div>
-                <div class="flex items-baseline gap-2.5 mt-1">
-                  <span class="text-sm text-slate-500 line-through font-bold">R$ 99,00</span>
-                  <span class="text-4xl font-black text-white">R$ 29,99</span>
-                </div>
+            <!-- AUTENTICACAO SUPABASE: pagamento será habilitado após vincular o checkout à conta autenticada -->
+            <div id="tsAuthPanel" class="space-y-4">
+              <div class="flex gap-2 rounded-xl bg-ts-bg p-1">
+                <button id="tsTabSignup" type="button" class="flex-1 rounded-lg bg-cyan-500 px-3 py-2 text-xs font-black text-slate-950">CRIAR CONTA</button>
+                <button id="tsTabLogin" type="button" class="flex-1 rounded-lg px-3 py-2 text-xs font-black text-slate-300">JÁ TENHO CONTA</button>
               </div>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">Pix Automático na Hora</span>
-            </div>
-
-            <!-- FORMULÁRIO PIX -->
-            <div id="pixFormBox" class="space-y-2.5">
-              <label class="block text-xs font-bold text-slate-300">Seu @ do TikTok (para gerar seu acesso exclusivo):</label>
-              <input id="mpInputUser" type="text" placeholder="@seu_usuario_tiktok" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white font-semibold outline-none focus:border-cyan-400" />
-              <input id="mpInputEmail" type="email" placeholder="Seu e-mail (para recibo Pix - opcional)" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-cyan-400" />
-              <button id="btnGeneratePix" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-600 hover:brightness-110 text-slate-950 font-black text-sm uppercase tracking-wide shadow-lg transition">
-                Pagar R$ 29,99 via Pix (QR Code)
-              </button>
-              <p id="mpCheckoutErr" class="hidden text-xs text-rose-400 text-center"></p>
-            </div>
-
-            <!-- TELA DO QR CODE PIX GERADO -->
-            <div id="pixQrBox" class="hidden space-y-3 text-center pt-1">
-              <div class="text-xs font-black uppercase text-emerald-400">Pix Gerado! Escaneie ou copie o código abaixo:</div>
-              <img id="pixQrImg" class="w-48 h-48 mx-auto rounded-xl bg-white p-2 border-2 border-cyan-400" alt="QR Code Pix" />
-              <div class="flex gap-2">
-                <input id="pixCopiaCola" readonly class="flex-1 bg-ts-bg border border-ts-border rounded-xl px-3 py-2 text-[11px] font-mono text-cyan-300" />
-                <button id="btnCopyPixCode" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs">Copiar Pix</button>
+              <div id="tsSignupFields" class="space-y-2.5">
+                <input id="tsFullName" autocomplete="name" type="text" placeholder="Nome completo" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" />
+                <input id="tsTikTok" autocomplete="off" type="text" placeholder="@SeuTikTok" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" />
               </div>
-              <div class="flex items-center justify-center gap-2 text-xs text-amber-300 font-bold">
-                <span class="w-3 h-3 rounded-full border-2 border-amber-300 border-t-transparent animate-spin"></span>
-                <span id="pixWaitText">Aguardando pagamento... Liberação automática em segundos!</span>
+              <div class="space-y-2.5">
+                <input id="tsEmail" autocomplete="email" type="email" placeholder="E-mail" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" />
+                <input id="tsPassword" autocomplete="new-password" type="password" placeholder="Senha (mínimo 8 caracteres)" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" />
+                <input id="tsPasswordConfirm" autocomplete="new-password" type="password" placeholder="Repita sua senha" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" />
               </div>
-              <button id="btnCancelPix" type="button" class="text-[11px] text-slate-400 underline">Alterar @ ou gerar novo Pix</button>
+              <button id="tsAuthSubmit" type="button" class="w-full rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 py-3.5 text-sm font-black uppercase tracking-wide text-slate-950">Criar minha conta</button>
+              <div class="flex items-center gap-3 text-[10px] font-bold text-slate-500"><span class="h-px flex-1 bg-ts-border"></span>OU CONTINUE COM<span class="h-px flex-1 bg-ts-border"></span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="tsGoogle" type="button" class="rounded-xl border border-ts-border bg-ts-bg py-3 text-xs font-bold text-white">Google</button>
+                <button id="tsFacebook" type="button" class="rounded-xl border border-ts-border bg-ts-bg py-3 text-xs font-bold text-white">Facebook</button>
+              </div>
+              <button id="tsForgotPassword" type="button" class="w-full text-center text-xs text-cyan-300 underline">Esqueci minha senha</button>
+              <div id="tsSetPasswordBox" class="hidden space-y-2 rounded-xl border border-cyan-400/40 bg-cyan-400/5 p-3">
+                <div class="text-sm font-black text-white">Crie sua senha</div>
+                <p class="text-xs text-slate-400">Para concluir seu cadastro social, defina uma senha para entrar também com seu e-mail.</p>
+                <input id="tsSocialPassword" type="password" autocomplete="new-password" placeholder="Crie sua senha" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white" />
+                <input id="tsSocialPasswordConfirm" type="password" autocomplete="new-password" placeholder="Repita sua senha" class="w-full bg-ts-bg border border-ts-border rounded-xl px-4 py-3 text-sm text-white" />
+                <button id="tsSaveSocialPassword" type="button" class="w-full rounded-xl bg-cyan-400 py-3 text-xs font-black text-slate-950">CONFIRMAR SENHA</button>
+              </div>
+              <div id="tsAuthStatus" role="status" aria-live="polite" class="hidden rounded-xl border border-ts-border bg-ts-bg p-3 text-xs text-slate-200"></div>
+              <div id="tsAuthenticatedBox" class="hidden space-y-3 rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-4">
+                <div class="text-sm font-black text-emerald-300">Conta autenticada</div>
+                <p id="tsAuthenticatedEmail" class="text-xs text-slate-300"></p>
+                <p class="text-xs text-slate-400">A autenticação está ativa. A contratação PRO será liberada quando o checkout seguro estiver vinculado ao seu usuário e à confirmação do Mercado Pago.</p>
+                <button id="tsSignOut" type="button" class="rounded-lg border border-ts-border px-4 py-2 text-xs font-bold text-white">Sair da conta</button>
+              </div>
+              <p class="text-[10px] leading-relaxed text-slate-500">Ao criar sua conta, você poderá acessar o TIK SCAN PRO com seus dados. A assinatura e os serviços adicionais serão cobrados somente em fluxos de pagamento confirmados.</p>
             </div>
           </div>
         </div>
@@ -192,27 +216,20 @@
         </div>
       </div>
 
-      <nav class="flex-1 overflow-y-auto p-2.5 space-y-1 text-xs font-semibold">
-        <div class="pt-1 pb-1 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Painel</div>
-        <button data-tab="conexao" class="side-tab w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-ts-card">Conexão</button>
-        <button data-tab="sobreposicoes" class="side-tab w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-slate-300 hover:bg-ts-card">
-          <span>Sobreposições</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-pink-600 text-white font-bold">5</span>
-        </button>
-        <button data-tab="events" class="side-tab w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-slate-300 hover:bg-ts-card">
-          <span>Events (Triggers)</span><span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-        </button>
-        <button data-tab="effectbattle" class="side-tab w-full text-left px-3 py-2 rounded-lg flex items-center justify-between bg-blue-600 text-white shadow">
-          <span>Effect Battle</span><span id="sidebarPackBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-purple-600 text-white font-bold">PACK</span>
-        </button>
-        <button data-tab="tts" class="side-tab w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-ts-card">Sound Alerts (TTS)</button>
-
-        <div class="pt-3 pb-1 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Integrações</div>
-        <button data-tab="guia" class="side-tab w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-slate-300 hover:bg-ts-card">
-          <span>Integrações &amp; Guia</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-600 text-white font-bold">3</span>
-        </button>
-        <button id="btnSidebarSupport" type="button" class="w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-emerald-300 hover:bg-emerald-500/20 border border-emerald-500/30 bg-emerald-500/10 mt-1">
-          <span>Suporte &amp; Dúvidas</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold">CHAT</span>
-        </button>
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-xs font-semibold">
+        <div class="px-2 pt-1 pb-2 text-[10px] font-black uppercase tracking-[.16em] text-slate-500">Workspace</div>
+        <button data-tab="dashboard" class="side-tab ts-dash-nav active"><span class="text-cyan-300">▦</span> Dashboard</button>
+        <button data-tab="effectbattle" class="side-tab ts-dash-nav"><span class="text-purple-300">✦</span> Efeitos 3D <span id="sidebarPackBadge" class="ml-auto text-[9px] px-1.5 py-0.5 rounded bg-purple-600 text-white">PACK</span></button>
+        <button data-tab="events" class="side-tab ts-dash-nav"><span class="text-fuchsia-300">⌘</span> Automações</button>
+        <button data-tab="tts" class="side-tab ts-dash-nav"><span class="text-blue-300">◖</span> Central de IA / Voice Bot</button>
+        <button data-tab="guia" class="side-tab ts-dash-nav"><span class="text-cyan-300">⌁</span> Integrações</button>
+        <div class="px-2 pt-5 pb-2 text-[10px] font-black uppercase tracking-[.16em] text-slate-500">Conta &amp; financeiro</div>
+        <button data-tab="conexao" class="side-tab ts-dash-nav"><span class="text-emerald-300">◉</span> Conexão da Live</button>
+        <button data-tab="sobreposicoes" class="side-tab ts-dash-nav"><span class="text-pink-300">▧</span> Sobreposições</button>
+        <button type="button" disabled class="ts-dash-nav opacity-40 cursor-not-allowed"><span>◈</span> Financeiro <span class="ml-auto text-[9px]">EM PREPARAÇÃO</span></button>
+        <button type="button" disabled class="ts-dash-nav opacity-40 cursor-not-allowed"><span>♙</span> Programa de Afiliados <span class="ml-auto text-[9px]">EM PREPARAÇÃO</span></button>
+        <button type="button" disabled class="ts-dash-nav opacity-40 cursor-not-allowed"><span>▣</span> Minha Carteira <span class="ml-auto text-[9px]">EM PREPARAÇÃO</span></button>
+        <button id="btnSidebarSupport" type="button" class="ts-dash-nav text-emerald-300 mt-2 border border-emerald-500/25 bg-emerald-500/5"><span>✆</span> Suporte &amp; Dúvidas</button>
 
         <!-- EXCLUSIVO ADMINISTRADOR -->
         <div id="adminSidebarSection" class="hidden pt-3 space-y-1 border-t border-ts-border/70 mt-3">
@@ -230,13 +247,14 @@
     </aside>
 
     <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-      <header class="h-13 shrink-0 bg-ts-panel border-b border-ts-border px-4 py-2.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
+      <header class="min-h-[58px] shrink-0 bg-[#0b1220] border-b border-ts-border px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
           <button id="btnMobileMenu" type="button" class="lg:hidden px-3 py-1.5 rounded-lg bg-ts-card border border-ts-border text-xs font-bold">Menu</button>
-          <span id="topSectionTitle" class="text-sm font-bold text-white">Effect Battle</span>
+          <span id="topSectionTitle" class="text-sm font-extrabold text-white truncate">Dashboard</span>
+          <span class="hidden sm:inline text-[10px] text-slate-500">/ TIK SCAN PRO</span>
         </div>
         <div class="flex items-center gap-2">
-          <span id="headerPlanPill" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">PRO</span>
+          <span id="headerPlanPill" class="text-[10px] px-2.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-black tracking-wide">PRO</span>
           <button id="btnToggleMute" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-ts-card border border-ts-border text-slate-200"><span id="muteLabel">Som Ativo</span></button>
         </div>
       </header>
@@ -257,6 +275,59 @@
       </div>
 
       <main class="flex-1 overflow-y-auto pb-20">
+
+        <!-- DASHBOARD PRINCIPAL TIK SCAN PRO -->
+        <section id="tab-dashboard" class="tab-panel ts-dashboard space-y-5">
+          <div class="ts-dash-hero">
+            <div class="ts-dash-hero-grid grid grid-cols-[minmax(0,1fr)_300px] gap-6 items-center">
+              <div class="relative z-10">
+                <div class="ts-dash-tag inline-flex items-center gap-2 mb-3"><span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span> SEU CENTRO DE CONTROLE</div>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Olá, <span id="dashGreetingName" class="text-cyan-300">criador</span>! <span>🚀</span></h1>
+                <p class="text-sm text-slate-300 mt-2 max-w-xl">Sua live ainda mais poderosa com os efeitos 3D, alertas e ferramentas do TIK SCAN PRO.</p>
+                <div class="flex flex-wrap gap-2 mt-5">
+                  <button type="button" data-dashboard-go="conexao" class="ts-dash-action ts-dash-gradient border-0">▶ Começar a Live Agora</button>
+                  <button type="button" data-dashboard-go="guia" class="ts-dash-action">▷ Ver Tutorial</button>
+                </div>
+              </div>
+              <div class="ts-dash-live ts-dash-card p-4 max-w-[300px] w-full relative z-10">
+                <div class="flex items-center justify-between"><span class="text-[10px] font-black tracking-[.18em] text-rose-300"><i class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1.5"></i>STATUS DA LIVE</span><span id="dashLivePill" class="text-[9px] font-black px-2 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">AGUARDANDO CONEXÃO</span></div>
+                <div class="grid grid-cols-2 gap-3 mt-5"><div><div id="dashLiveState" class="text-xl font-black text-white">Offline</div><div class="text-[10px] text-slate-400 mt-1">Conexão atual</div></div><div><div class="text-xl font-black text-white">—</div><div class="text-[10px] text-slate-400 mt-1">Espectadores</div></div></div>
+                <div class="flex items-end gap-1 h-8 mt-4 opacity-80" aria-hidden="true"><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:25%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:48%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:36%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:75%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:44%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:88%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:55%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:68%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:32%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:80%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:47%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:64%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:95%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:52%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:72%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-fuchsia-700 to-pink-300" style="height:38%"></span></div>
+                <p class="text-[9px] text-slate-500 mt-2">Os dados da transmissão aparecerão quando a integração enviar eventos reais.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+            <article class="ts-dash-card ts-dash-kpi" style="--glow:rgba(0,190,255,.16)"><div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-300">Total de Lives</span><span class="text-lg text-cyan-300">▥</span></div><div class="text-2xl font-black text-white mt-4">—</div><div class="text-[10px] text-slate-500 mt-1">Aguardando fonte de dados</div></article>
+            <article class="ts-dash-card ts-dash-kpi" style="--glow:rgba(155,90,255,.16)"><div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-300">Presentes recebidos</span><span class="text-lg text-purple-300">✧</span></div><div class="text-2xl font-black text-white mt-4">—</div><div class="text-[10px] text-slate-500 mt-1">Aguardando integração TikTok</div></article>
+            <article class="ts-dash-card ts-dash-kpi" style="--glow:rgba(20,210,150,.14)"><div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-300">Novos seguidores</span><span class="text-lg text-emerald-300">♙</span></div><div class="text-2xl font-black text-white mt-4">—</div><div class="text-[10px] text-slate-500 mt-1">Aguardando eventos reais</div></article>
+            <article class="ts-dash-card ts-dash-kpi" style="--glow:rgba(255,180,40,.14)"><div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-300">Saldo disponível</span><span class="text-lg text-amber-300">▣</span></div><div class="text-2xl font-black text-white mt-4">—</div><div class="text-[10px] text-slate-500 mt-1">Módulo financeiro em preparação</div></article>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-[1.25fr_1fr_.9fr] gap-4 items-start">
+            <section class="ts-dash-card p-4">
+              <div class="flex items-center justify-between gap-2 mb-4"><div><h2 class="text-sm font-black text-white">✦ Efeitos em destaque</h2><p class="text-[10px] text-slate-500 mt-1">Acesse sua biblioteca de efeitos publicados.</p></div><button type="button" data-dashboard-go="effectbattle" class="text-[10px] font-bold text-cyan-300">Ver biblioteca →</button></div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button type="button" data-dashboard-go="effectbattle" class="ts-dash-effect text-left"><div class="text-2xl text-cyan-300">♆</div><div class="text-xs font-extrabold text-white mt-2">Efeitos 3D</div><div class="text-[9px] text-slate-500 mt-1">Abrir biblioteca</div></button>
+                <button type="button" data-dashboard-go="effectbattle" class="ts-dash-effect text-left"><div class="text-2xl text-purple-300">✧</div><div class="text-xs font-extrabold text-white mt-2">Batalha PK</div><div class="text-[9px] text-slate-500 mt-1">Abrir biblioteca</div></button>
+                <button type="button" data-dashboard-go="sobreposicoes" class="ts-dash-effect text-left"><div class="text-2xl text-pink-300">▧</div><div class="text-xs font-extrabold text-white mt-2">Overlays</div><div class="text-[9px] text-slate-500 mt-1">Configurar tela</div></button>
+              </div>
+              <button type="button" data-dashboard-go="effectbattle" class="w-full mt-3 py-2.5 rounded-xl text-xs font-black text-white bg-gradient-to-r from-blue-600 to-cyan-600">Abrir Effect Battle →</button>
+            </section>
+
+            <section class="ts-dash-card p-4">
+              <div class="mb-4"><h2 class="text-sm font-black text-white">⚡ Automações inteligentes</h2><p class="text-[10px] text-slate-500 mt-1">Gerencie eventos e ações da sua transmissão.</p></div>
+              <div class="space-y-3"><div class="flex items-center gap-3 rounded-xl bg-[#0b1424] border border-ts-border p-3"><span class="text-xl text-cyan-300">♙</span><div class="min-w-0"><div class="text-xs font-bold text-white">Eventos / Triggers</div><div class="text-[9px] text-slate-500">Configuração disponível no painel atual</div></div><span class="ml-auto text-[9px] text-emerald-300">MÓDULO</span></div><div class="flex items-center gap-3 rounded-xl bg-[#0b1424] border border-ts-border p-3"><span class="text-xl text-purple-300">✦</span><div><div class="text-xs font-bold text-white">Ações automáticas</div><div class="text-[9px] text-slate-500">Vincule eventos aos efeitos</div></div></div></div>
+              <button type="button" data-dashboard-go="events" class="w-full mt-4 py-2.5 rounded-xl text-xs font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">Abrir Automações →</button>
+            </section>
+
+            <section class="space-y-4">
+              <div class="ts-dash-card p-4"><div class="flex items-center justify-between"><h2 class="text-sm font-black text-white">♛ Seu plano</h2><span id="dashPlanBadge" class="ts-dash-tag">PRO</span></div><p class="text-[11px] text-slate-400 mt-3">Os recursos disponíveis dependem das permissões reais da sua conta.</p><div class="mt-3 space-y-2 text-[10px] text-slate-300"><div>✓ Biblioteca de efeitos</div><div>✓ Sobreposições configuráveis</div><div>✓ Eventos e triggers disponíveis</div></div></div>
+              <div class="ts-dash-card p-4"><div class="flex items-center justify-between mb-3"><h2 class="text-sm font-black text-white">◷ Atividade recente</h2><span class="text-[9px] text-slate-500">EVENTOS DA SESSÃO</span></div><div id="dashRecentActivity" class="text-[10px] text-slate-500 leading-relaxed">Nenhum evento recebido nesta sessão.</div><p class="text-[9px] text-slate-600 mt-3">A atividade será preenchida conforme eventos reais forem recebidos.</p></div>
+            </section>
+          </div>
+        </section>
 
         <!-- 1. EFFECT BATTLE -->
         <section id="tab-effectbattle" class="tab-panel max-w-6xl mx-auto p-4 lg:p-6 space-y-5">
@@ -561,6 +632,7 @@
   <div id="toastBox" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 fixed bottom-20 right-5 z-50 bg-ts-card border border-cyan-400/60 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl"><span id="toastText">Pronto!</span></div>
 <script type="module">
     import * as THREE from 'three';
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
     const API_BASE = window.location.hostname.includes('vercel.app') ? '' : 'https://tikscan-pro.vercel.app';
     const SUPPORT_WHATSAPP = '5584920040655'; // Troque pelo seu: 55 + DDD + número
@@ -835,41 +907,100 @@
     }));
 
     // =========================================================================
-    // CHECKOUT PIX QR CODE + POLLING AUTOMÁTICO MERCADO PAGO
+    // AUTENTICACAO REAL SUPABASE (sem conceder PRO antes do entitlement confirmado)
     // =========================================================================
-    let pixPollTimer=null;
-    document.getElementById('btnGeneratePix').addEventListener('click',async()=>{
-      const u=document.getElementById('mpInputUser').value.trim(),em=document.getElementById('mpInputEmail').value.trim(),err=document.getElementById('mpCheckoutErr'),btn=document.getElementById('btnGeneratePix');
-      err.classList.add('hidden');
-      if(!u){err.textContent='Digite seu @ do TikTok para continuar.';err.classList.remove('hidden');return;}
-      btn.disabled=true;btn.textContent='Gerando QR Code Pix...';
+    let supabase = null;
+    let authMode = 'signup';
+    const authStatus = document.getElementById('tsAuthStatus');
+    function authMessage(message, error=false){
+      authStatus.textContent=message;authStatus.classList.remove('hidden');
+      authStatus.classList.toggle('text-rose-300',error);authStatus.classList.toggle('text-emerald-300',!error);
+    }
+    function setAuthMode(mode){
+      authMode=mode;const signup=mode==='signup';
+      document.getElementById('tsSignupFields').classList.toggle('hidden',!signup);
+      document.getElementById('tsPasswordConfirm').classList.toggle('hidden',!signup);
+      document.getElementById('tsTabSignup').className=signup?'flex-1 rounded-lg bg-cyan-500 px-3 py-2 text-xs font-black text-slate-950':'flex-1 rounded-lg px-3 py-2 text-xs font-black text-slate-300';
+      document.getElementById('tsTabLogin').className=!signup?'flex-1 rounded-lg bg-cyan-500 px-3 py-2 text-xs font-black text-slate-950':'flex-1 rounded-lg px-3 py-2 text-xs font-black text-slate-300';
+      document.getElementById('tsAuthSubmit').textContent=signup?'Criar minha conta':'Entrar';
+      document.getElementById('tsPassword').autocomplete=signup?'new-password':'current-password';
+      document.getElementById('tsPasswordConfirm').value='';authStatus.classList.add('hidden');
+    }
+    function showAuthenticated(session){
+      if(!session?.user)return;
+      document.getElementById('tsAuthenticatedBox').classList.remove('hidden');
+      document.getElementById('tsAuthenticatedEmail').textContent=session.user.email||'Conta conectada';
+      document.getElementById('tsAuthSubmit').classList.add('hidden');
+      document.getElementById('tsSignupFields').classList.add('hidden');
+      document.getElementById('tsPassword').classList.add('hidden');
+      document.getElementById('tsPasswordConfirm').classList.add('hidden');
+      document.getElementById('tsGoogle').classList.add('hidden');document.getElementById('tsFacebook').classList.add('hidden');
+      document.getElementById('tsForgotPassword').classList.add('hidden');
+    }
+    async function initSupabaseAuth(){
       try{
-        const res=await fetch(`${API_BASE}/api/criar-pagamento`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tiktokUser:u,email:em})});
-        const data=await res.json();
-        if(!res.ok||!data.qr_code)throw new Error(data.error||'Erro ao gerar Pix. Confira sua Chave Pix e Token na Vercel.');
-        document.getElementById('pixFormBox').classList.add('hidden');
-        document.getElementById('pixQrBox').classList.remove('hidden');
-        document.getElementById('pixQrImg').src=`data:image/png;base64,${data.qr_code_base64}`;
-        document.getElementById('pixCopiaCola').value=data.qr_code;
-        clearInterval(pixPollTimer);
-        pixPollTimer=setInterval(async()=>{
-          try{
-            const cr=await fetch(`${API_BASE}/api/confirmar-pagamento?payment_id=${encodeURIComponent(data.payment_id)}`);
-            const cd=await cr.json();
-            if(cd.approved&&cd.k){
-              clearInterval(pixPollTimer);
-              const p=new URLSearchParams({u:cd.user,exp:cd.exp,plan:cd.plan,k:cd.k});
-              window.location.href=`${baseCleanUrl}?${p.toString()}`;
-            }
-          }catch{}
-        },3000);
-      }catch(e){
-        err.textContent=e.message;err.classList.remove('hidden');
-        btn.disabled=false;btn.textContent='Pagar R$ 29,99 via Pix (QR Code)';
-      }
+        const cfgRes=await fetch(`${API_BASE}/api/supabase-config`,{cache:'no-store'});
+        if(!cfgRes.ok)throw new Error('Configuração pública do Supabase não encontrada na Vercel.');
+        const cfg=await cfgRes.json();
+        if(!cfg.url||!cfg.key)throw new Error('SUPABASE_URL ou chave pública não configurada.');
+        supabase=createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+        const {data:{session}}=await supabase.auth.getSession();
+        if(session){
+          const provider=session.user.app_metadata?.provider;
+          const passwordReady=session.user.user_metadata?.tikscan_password_set===true;
+          if((provider==='google'||provider==='facebook')&&!passwordReady){
+            document.getElementById('tsSetPasswordBox').classList.remove('hidden');
+            authMessage('Autorização social concluída. Defina sua senha para finalizar o cadastro.');
+          } else showAuthenticated(session);
+        }
+        supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!document.getElementById('tsSetPasswordBox').classList.contains('hidden'))return;if(session)showAuthenticated(session);});
+      }catch(e){authMessage(e.message||'Não foi possível conectar ao Supabase.',true);}
+    }
+    document.getElementById('tsTabSignup').addEventListener('click',()=>setAuthMode('signup'));
+    document.getElementById('tsTabLogin').addEventListener('click',()=>setAuthMode('login'));
+    document.getElementById('tsAuthSubmit').addEventListener('click',async()=>{
+      if(!supabase)return authMessage('Supabase ainda não está configurado. Confira as variáveis na Vercel.',true);
+      const email=document.getElementById('tsEmail').value.trim(),password=document.getElementById('tsPassword').value;
+      if(!email||!password)return authMessage('Informe e-mail e senha.',true);
+      try{
+        if(authMode==='signup'){
+          const name=document.getElementById('tsFullName').value.trim();let handle=document.getElementById('tsTikTok').value.trim();
+          const confirm=document.getElementById('tsPasswordConfirm').value;
+          if(!name||!handle)return authMessage('Informe seu nome completo e @TikTok.',true);
+          if(password.length<8)return authMessage('A senha precisa ter pelo menos 8 caracteres.',true);
+          if(password!==confirm)return authMessage('As senhas não conferem.',true);
+          if(handle&&!handle.startsWith('@'))handle='@'+handle;
+          const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name,tiktok_handle:handle}}});
+          if(error)throw error;
+          if(data.session)showAuthenticated(data.session);else authMessage('Cadastro criado. Confira seu e-mail para confirmar a conta e depois entre.');
+        }else{
+          const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;showAuthenticated(data.session);
+        }
+      }catch(e){authMessage(e.message||'Falha na autenticação.',true);}
     });
-    document.getElementById('btnCopyPixCode').addEventListener('click',()=>{navigator.clipboard?.writeText(document.getElementById('pixCopiaCola').value);showToast('Código Pix Copia e Cola copiado!');});
-    document.getElementById('btnCancelPix').addEventListener('click',()=>{clearInterval(pixPollTimer);document.getElementById('pixQrBox').classList.add('hidden');document.getElementById('pixFormBox').classList.remove('hidden');document.getElementById('btnGeneratePix').disabled=false;document.getElementById('btnGeneratePix').textContent='Pagar R$ 29,99 via Pix (QR Code)';});
+    async function socialLogin(provider){
+      if(!supabase)return authMessage('Supabase ainda não está configurado.',true);
+      const {error}=await supabase.auth.signInWithOAuth({provider,options:{redirectTo:window.location.origin+window.location.pathname}});
+      if(error)authMessage(error.message,true);
+    }
+    document.getElementById('tsGoogle').addEventListener('click',()=>socialLogin('google'));
+    document.getElementById('tsFacebook').addEventListener('click',()=>socialLogin('facebook'));
+    document.getElementById('tsSaveSocialPassword').addEventListener('click',async()=>{
+      const a=document.getElementById('tsSocialPassword').value,b=document.getElementById('tsSocialPasswordConfirm').value;
+      if(a.length<8)return authMessage('A senha precisa ter pelo menos 8 caracteres.',true);
+      if(a!==b)return authMessage('As senhas não conferem.',true);
+      const {data,error}=await supabase.auth.updateUser({password:a,data:{tikscan_password_set:true}});
+      if(error)return authMessage(error.message,true);
+      document.getElementById('tsSetPasswordBox').classList.add('hidden');showAuthenticated({user:data.user});authMessage('Senha criada. Cadastro concluído com sucesso.');
+    });
+    document.getElementById('tsForgotPassword').addEventListener('click',async()=>{
+      if(!supabase)return authMessage('Supabase ainda não está configurado.',true);
+      const email=document.getElementById('tsEmail').value.trim();if(!email)return authMessage('Digite seu e-mail primeiro.',true);
+      const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+      authMessage(error?error.message:'Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.',!!error);
+    });
+    document.getElementById('tsSignOut').addEventListener('click',async()=>{await supabase?.auth.signOut();window.location.reload();});
+    initSupabaseAuth();
 
     // =========================================================================
     // ESTADO, TRIGGERS (X2/X3/LUVA/HEARTME/ROSA) & TELA DE SOBREPOSIÇÃO
@@ -986,20 +1117,30 @@
     }));
 
     // NAVEGAÇÃO
-    const titles={effectbattle:'Effect Battle (.WEBM Transparente)',events:'Events & Triggers Automáticos',sobreposicoes:'Sobreposições ao Vivo (OBS / PRISM)',conexao:'Conexão TikTok Live',tts:'Sound Alerts & Voice Bot (TTS)',guia:'Integrações & Guia de Uso',admpack:'Publicar Pack Global (Admin)',vfx:'Estúdio Chroma Key (.WEBM)',admlinks:'Links VIP Influenciadores'};
+    const titles={dashboard:'Dashboard',effectbattle:'Effect Battle (.WEBM Transparente)',events:'Events & Triggers Automáticos',sobreposicoes:'Sobreposições ao Vivo (OBS / PRISM)',conexao:'Conexão TikTok Live',tts:'Sound Alerts & Voice Bot (TTS)',guia:'Integrações & Guia de Uso',admpack:'Publicar Pack Global (Admin)',vfx:'Estúdio Chroma Key (.WEBM)',admlinks:'Links VIP Influenciadores'};
     function closeMobileDrawer(){if(window.innerWidth<1024){const sb=document.getElementById('sidebarDrawer');sb.classList.add('hidden');sb.classList.remove('fixed','inset-y-0','left-0','z-40');}}
     function switchTab(id){
       if(!isAdminUser&&['admpack','vfx','admlinks'].includes(id))id='effectbattle';
       liveData.activeTab=id;
-      document.querySelectorAll('.side-tab').forEach(b=>{const c=b.dataset.tab===id;b.classList.toggle('bg-blue-600',c);b.classList.toggle('text-white',c);b.classList.toggle('text-slate-300',!c);});
+      document.querySelectorAll('.side-tab').forEach(b=>{const c=b.dataset.tab===id;b.classList.toggle('bg-blue-600',c);b.classList.toggle('text-white',c);b.classList.toggle('text-slate-300',!c);b.classList.toggle('active',c);});
       document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!==`tab-${id}`));
       document.getElementById('topSectionTitle').textContent=titles[id]||'TIK SCAN';
+      document.getElementById('liveStatusBanner')?.classList.toggle('hidden',id==='dashboard');
       if(id!=='vfx'){const v=document.getElementById('userUploadedVideo');if(!v.paused)v.pause();}
       else{ensureStudioRenderer();buildVideoStage();}
       if(id==='effectbattle')generatePackThumbnails(packRenderGen);
       refreshAllPreviews();
     }
-    document.querySelectorAll('.side-tab').forEach(b=>b.addEventListener('click',()=>{switchTab(b.dataset.tab);closeMobileDrawer();}));
+    document.querySelectorAll('[data-dashboard-go]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.dashboardGo)));
+    function refreshDashboardIdentity(){
+      const raw=String(liveData.tiktokUser||'').replace(/^@/,'').trim();
+      const name=raw?raw.split(/[._-]/)[0]:'criador';
+      const el=document.getElementById('dashGreetingName');if(el)el.textContent=name.charAt(0).toUpperCase()+name.slice(1);
+      const plan=document.getElementById('headerPlanPill')?.textContent||'PRO';
+      const badge=document.getElementById('dashPlanBadge');if(badge)badge.textContent=plan;
+    }
+    refreshDashboardIdentity();
+        document.querySelectorAll('.side-tab').forEach(b=>b.addEventListener('click',()=>{switchTab(b.dataset.tab);closeMobileDrawer();}));
     document.getElementById('btnMobileMenu').addEventListener('click',()=>{const sb=document.getElementById('sidebarDrawer');if(sb.classList.contains('hidden')){sb.classList.remove('hidden');sb.classList.add('fixed','inset-y-0','left-0','z-40');}else closeMobileDrawer();});
     document.getElementById('btnCloseMobileMenu').addEventListener('click',closeMobileDrawer);
 
@@ -1029,12 +1170,12 @@
 
     function updateUserLabels(u,m,ok=false){
       document.getElementById('sidebarUserHandle').textContent=u;document.getElementById('connCardUser').textContent=u;document.getElementById('inputTiktokUser').value=u;
-      document.getElementById('sidebarConnStatus').textContent=`● ${m}`;document.getElementById('connCardStatus').textContent=`● ${m}`;
+      document.getElementById('sidebarConnStatus').textContent=`● ${m}`;document.getElementById('connCardStatus').textContent=`● ${m}`;refreshDashboardIdentity();
       const ban=document.getElementById('liveStatusBanner'),dot=document.getElementById('liveStatusDot'),msg=document.getElementById('liveStatusMsg');
       if(ok){ban.className='bg-emerald-950/45 border-b border-emerald-500/40 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0';dot.className='w-2.5 h-2.5 rounded-full bg-emerald-400';msg.textContent=`Bridge WS conectado em ${u} — Triggers automáticos ativos!`;}
       else{ban.className='bg-rose-950/50 border-b border-rose-500/40 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0';dot.className='w-2.5 h-2.5 rounded-full bg-rose-500';msg.textContent=`Bridge WS desconectado para ${u}. Use os botões ao lado para simular ou conecte seu Bridge.`;}
     }
-    function connectWsUrl(url){if(!url)return;try{const ws=new WebSocket(url);ws.onopen=()=>{document.getElementById('connStatusPill').textContent='● WS: Online';updateUserLabels(liveData.tiktokUser,'AO VIVO',true);};ws.onmessage=m=>{try{handleEvent(JSON.parse(m.data));}catch{}};ws.onerror=()=>showToast('Bridge WS offline; simulador pronto.');}catch{}}
+    function connectWsUrl(url){if(!url)return;try{const ws=new WebSocket(url);ws.onopen=()=>{document.getElementById('connStatusPill').textContent='● WS: Online';updateUserLabels(liveData.tiktokUser,'AO VIVO',true);const p=document.getElementById('dashLivePill'),st=document.getElementById('dashLiveState');if(p){p.textContent='CONECTADO';p.className='text-[9px] font-black px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20';}if(st)st.textContent='Conectado';};ws.onmessage=m=>{try{handleEvent(JSON.parse(m.data));}catch{}};ws.onerror=()=>showToast('Bridge WS offline; simulador pronto.');}catch{}}
     document.getElementById('btnConnectUser').addEventListener('click',()=>{liveData.tiktokUser=document.getElementById('inputTiktokUser').value.trim()||'@live_demo';updateUserLabels(liveData.tiktokUser,'PRONTO');persistScan(true);});
     document.getElementById('btnDisconnect').addEventListener('click',()=>updateUserLabels(liveData.tiktokUser,'OFFLINE'));
     document.getElementById('btnConnectWs').addEventListener('click',()=>connectWsUrl(document.getElementById('inputWsUrl').value.trim()));
@@ -1249,7 +1390,7 @@
       document.getElementById('supportFloatingWrap')?.classList.remove('hidden');
       document.getElementById('adminSidebarSection').classList.remove('hidden');document.getElementById('btnAdminLogout').classList.remove('hidden');
       document.getElementById('roleBadgeLabel').textContent='ADMINISTRADOR';document.getElementById('headerPlanPill').textContent='ADMIN';
-      updateUserLabels(liveData.tiktokUser,'MODO ADMIN');renderAdminClients();renderAdminCatalogEditor();renderPackList();ensureStudioRenderer();buildVideoStage();switchTab('effectbattle');
+      updateUserLabels(liveData.tiktokUser,'MODO ADMIN');renderAdminClients();renderAdminCatalogEditor();renderPackList();ensureStudioRenderer();buildVideoStage();switchTab('dashboard');
     }
     document.getElementById('btnOpenAdminGate').addEventListener('click',()=>document.getElementById('adminLoginModal').classList.remove('hidden'));
     document.getElementById('btnCloseAdminLogin').addEventListener('click',()=>document.getElementById('adminLoginModal').classList.add('hidden'));
@@ -1282,7 +1423,7 @@
         document.getElementById('mainAppShell').classList.remove('hidden');document.getElementById('supportFloatingWrap')?.classList.remove('hidden');
         document.getElementById('headerPlanPill').textContent=invP;
         updateUserLabels(invU,'PRONTO');if(invW){document.getElementById('inputWsUrl').value=invW;connectWsUrl(invW);}
-        switchTab('effectbattle');
+        switchTab('dashboard');
       }
     }else if(sessionStorage.getItem(ADMIN_SESSION_KEY)==='1'){
       enterAdminInterface();
