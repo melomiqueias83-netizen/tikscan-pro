@@ -64,6 +64,13 @@
     html,body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif!important;background:#060912!important;color:#edf4ff}
     body{background:radial-gradient(ellipse at 52% -25%,rgba(18,66,112,.22),transparent 48%),#060912!important}
     #mainAppShell{background:#060912}
+    body.ts-preview-only #sidebarDrawer, body.ts-preview-only .ts-bottom-nav, body.ts-preview-only #btnMoreNav, body.ts-preview-only #liveStatusBanner, body.ts-preview-only #supportFloatingWrap{display:none!important}
+    body.ts-preview-only #tab-effectbattle .ts-studio-hero, body.ts-preview-only #tab-effectbattle .mb-5:has(#tsGuideCarousel){display:none!important}
+    body.ts-preview-only #tab-effectbattle .eb-library-intro p{color:#a9bdd6}
+    body.ts-preview-only .ts-preview-locked-note{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 8px;border-radius:999px;background:rgba(11,20,36,.9);border:1px solid rgba(65,198,239,.22);color:#8edff5;font-size:9px;font-weight:900;letter-spacing:.06em}
+    body.ts-preview-only #tsPreviewDownload{display:none!important}
+    body.ts-preview-only #tsEffectPreviewModal footer span{font-size:9px;color:#9bb0ca}
+
     #sidebarDrawer{width:286px!important;background:linear-gradient(180deg,#080e1b 0%,#070b14 100%)!important;border-color:#17243a!important}
     #sidebarDrawer>div:first-child{padding:20px 17px!important;border-color:#17243a!important}
     #sidebarDrawer nav{padding:16px 12px!important}
@@ -130,7 +137,7 @@
     .ts-entry-grid{max-width:1580px;margin:0 auto;display:grid;grid-template-columns:minmax(270px,.92fr) minmax(290px,.88fr) minmax(340px,1.05fr);gap:clamp(24px,3.2vw,58px);align-items:center;position:relative;z-index:1}
     .ts-entry-copy{padding:12px 0}.ts-entry-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid rgba(44,207,255,.4);border-radius:999px;background:linear-gradient(100deg,rgba(0,151,224,.12),rgba(18,26,49,.78));box-shadow:0 0 25px rgba(0,180,255,.08);font-size:9px;letter-spacing:1.2px;font-weight:900;color:#d5efff;white-space:nowrap}.ts-entry-eyebrow span{font-size:17px;color:var(--entry-gold)}.ts-entry-eyebrow b{color:#6d8aaa}.ts-entry-copy h1{margin:27px 0 0;font-size:clamp(36px,3.4vw,57px);font-weight:950;line-height:1.04;letter-spacing:-2.6px;color:#f5f8ff}.ts-title-gradient{background:linear-gradient(100deg,#27e1ff 0%,#5e8cff 52%,#f14bc7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.ts-title-white{color:#f4f7ff}.ts-entry-copy h1 em{font-style:italic;font-weight:800}.ts-title-swoosh{height:5px;width:80%;margin:17px 0 19px;border-radius:50%;background:linear-gradient(90deg,#22dfff,#587eff 53%,#ef4ac7);transform:rotate(-2deg);box-shadow:0 0 13px rgba(32,202,255,.45)}.ts-entry-description{max-width:410px;color:#9eacc2;font-size:13px;line-height:1.75;margin:0 0 24px}.ts-compatibility{display:flex;align-items:center;gap:15px;padding:13px 15px;border:1px solid rgba(133,163,205,.2);border-radius:15px;background:rgba(9,17,31,.78);box-shadow:inset 0 1px rgba(255,255,255,.025)}.ts-compatibility>div{display:flex;align-items:center;gap:9px;min-width:0}.ts-compatibility>div span:last-child{display:grid;gap:3px}.ts-compatibility b{font-size:11px;color:#e9f2ff}.ts-compatibility small{font-size:9px;color:#8296b4}.ts-compatibility i{width:1px;height:30px;background:rgba(132,158,197,.24)}.ts-device-icon{font-size:23px;color:#35dfff}.ts-entry-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:30px}.ts-entry-benefits>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#aebdd1;font-size:9px;line-height:1.45}.benefit-icon{font-size:22px;font-weight:900;filter:drop-shadow(0 0 8px currentColor)}.benefit-icon.cyan,.benefit-icon.aqua{color:#24dfff}.benefit-icon.blue{color:#528bff}.benefit-icon.violet{color:#8d82ff}
     .ts-phone-column{display:flex;flex-direction:column;align-items:center;min-width:0}.ts-phone-caption{font-size:9px;letter-spacing:1.4px;color:#a9bed8;font-weight:900;margin-bottom:13px;display:flex;align-items:center;gap:8px}.ts-phone-caption b{color:#ff6bcf}.ts-live-dot{width:7px;height:7px;border-radius:50%;background:#f54e91;box-shadow:0 0 10px #f54e91}.ts-phone-frame{width:min(100%,315px);aspect-ratio:9/17.8;padding:7px;border:2px solid #35425b;border-radius:37px;background:linear-gradient(145deg,#202a3c,#050912 35%,#1a2233);box-shadow:0 28px 70px rgba(0,0,0,.62),0 0 0 1px rgba(65,210,255,.12),0 0 42px rgba(0,150,255,.17);position:relative}.ts-phone-frame:before{content:"";position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);width:78px;height:13px;border-radius:0 0 12px 12px;background:#03060d}.ts-phone-screen{height:100%;border-radius:29px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 44%,rgba(43,83,148,.55),transparent 43%),linear-gradient(180deg,#111b31,#080e1b 70%,#050913);padding:20px 11px 9px;display:flex;flex-direction:column}.ts-phone-top{display:flex;align-items:center;gap:6px;min-height:34px}.ts-streamer-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f2b0c9,#7658bb);font-size:13px;font-weight:900;border:1px solid #f8d4e7}.ts-streamer-meta{display:grid;gap:3px;min-width:0}.ts-streamer-meta b{font-size:9px;color:white}.ts-streamer-meta small{font-size:7px;color:#9aaac1}.ts-follow{border:0;border-radius:999px;background:#ed4aa5;color:#fff;font-size:7px;font-weight:900;padding:5px 8px;margin-left:auto}.ts-viewers{font-size:7px;color:#d8e4f5}.ts-phone-close{font-size:16px;color:#fff;margin-left:2px}.ts-phone-badges{display:flex;justify-content:space-between;margin:12px 0 8px}.ts-phone-badges span{font-size:7px;color:#e6edfa;background:rgba(112,136,180,.19);border:1px solid rgba(177,198,230,.16);border-radius:999px;padding:5px 8px}.ts-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;border-radius:9px;padding:7px 5px;background:linear-gradient(90deg,rgba(22,119,255,.7),rgba(27,37,66,.85) 48%,rgba(197,43,139,.78));border:1px solid rgba(155,194,255,.25)}.ts-score-row strong{font-size:12px;color:white}.ts-score-row span{font-size:9px;color:#fff;font-weight:950;padding:0 8px}.ts-battle-scene{position:relative;flex:1;min-height:190px;margin-top:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 66%,rgba(35,145,255,.34),transparent 42%),linear-gradient(180deg,rgba(20,40,76,.4),rgba(6,10,22,.05));border-radius:12px}.ts-streamer{position:absolute;top:13px;width:42%;height:82px;border-radius:13px 13px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.13)}.streamer-left{left:3%;background:linear-gradient(145deg,rgba(20,104,220,.6),rgba(9,20,48,.3));box-shadow:0 0 22px rgba(0,145,255,.18)}.streamer-right{right:3%;background:linear-gradient(145deg,rgba(200,53,140,.5),rgba(52,13,45,.3));box-shadow:0 0 22px rgba(245,65,177,.18)}.ts-person-head{font-size:35px;filter:drop-shadow(0 3px 9px rgba(0,0,0,.7))}.ts-streamer>span{font-size:6px;letter-spacing:1px;color:#dcecff;font-weight:900}.ts-vs-crown{position:absolute;z-index:2;top:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;color:#ffd66d;text-shadow:0 0 13px #f5ae32;font-size:25px}.ts-vs-crown b{font-size:19px;color:#fff;font-style:italic;text-shadow:0 0 13px #f5c65b}.ts-beast{position:absolute;z-index:2;bottom:20px;font-size:76px;filter:drop-shadow(0 0 13px rgba(255,255,255,.35))}.beast-lion{left:2%;color:#7bdcff;text-shadow:0 0 22px #219dff}.beast-tiger{right:0%;filter:drop-shadow(0 0 16px #f36b35)}.ts-platform{position:absolute;bottom:13px;left:13%;right:13%;height:18px;border-radius:50%;background:linear-gradient(90deg,rgba(20,166,255,.6),rgba(199,87,255,.4),rgba(255,91,151,.6));filter:blur(7px);box-shadow:0 0 20px #278cff}.ts-energy{position:absolute;bottom:34px;width:3px;height:95px;filter:blur(1px);opacity:.9}.energy-blue{left:23%;background:#39cfff;box-shadow:0 0 12px #19aaff;transform:rotate(23deg)}.energy-pink{right:22%;background:#ff58cb;box-shadow:0 0 12px #ff42b9;transform:rotate(-21deg)}.ts-chat-overlay{margin-top:5px;display:grid;gap:4px;padding:5px 3px;min-height:72px}.ts-chat-overlay p{margin:0;font-size:7px;color:#d3ddef;text-shadow:0 1px 3px #000}.ts-chat-overlay p b{color:#fff}.ts-chat-compose{height:27px;display:flex;align-items:center;gap:11px;border-radius:999px;background:rgba(148,163,184,.14);padding:0 10px;color:#aebbd0;font-size:8px}.ts-chat-compose span{flex:1}.ts-chat-compose b{font-size:13px;color:#dce8fa}.ts-chat-compose .gift{color:#ff5cb9}.ts-phone-side-button{position:absolute;right:-5px;top:86px;width:3px;height:48px;border-radius:0 3px 3px 0;background:#64748b}.ts-phone-footnote{margin-top:15px;color:#6e86a8;font-size:7px;font-weight:900;letter-spacing:1.25px}.ts-phone-footnote span{color:#2bdfff}
-    .ts-register-column{min-width:0;scroll-margin-top:20px}.ts-register-card{position:relative;padding:23px 22px 18px;border-radius:23px;background:linear-gradient(150deg,rgba(12,22,39,.98),rgba(6,11,22,.99));border:1px solid transparent;background-clip:padding-box;box-shadow:0 26px 80px rgba(0,0,0,.5),0 0 34px rgba(0,166,255,.08);isolation:isolate}.ts-register-card:before{content:"";position:absolute;z-index:-1;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(145deg,rgba(34,218,255,.8),rgba(67,106,255,.35) 45%,rgba(238,64,195,.8));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ts-register-secure{display:flex;align-items:center;gap:8px;color:#8ceaff;font-size:9px;font-weight:950;letter-spacing:1.3px}.ts-register-secure>span{font-size:20px;color:#4eaeff}.ts-register-secure i{flex:1;height:1px;background:linear-gradient(90deg,rgba(44,205,255,.35),transparent)}.ts-register-secure small{font-size:7px;color:#637b9b;letter-spacing:.8px}.ts-register-price{margin:14px 0 17px}.ts-register-price small{display:block;color:#91a4c0;font-size:9px;letter-spacing:1.4px;font-weight:850}.ts-register-price strong{display:block;font-size:clamp(34px,3.3vw,44px);line-height:1.1;letter-spacing:-1.8px;font-weight:950;color:#fff;margin:4px 0 10px}.ts-register-price>div{height:3px;width:100%;border-radius:9px;background:linear-gradient(90deg,#23dcff,#557bff 52%,#ed4bc8);box-shadow:0 0 14px rgba(37,198,255,.25)}.ts-register-price p{font-size:10px;color:#8d9db5;margin:10px 0 0}.ts-register-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}.ts-register-heading>b{font-size:16px;color:#f4f8ff;font-weight:900}.ts-register-heading>span{font-size:9px;color:#8799b3}.ts-register-heading button{border:0;background:none;color:#4bdcff;font-weight:900;cursor:pointer}.ts-auth-form{display:flex;flex-direction:column;gap:10px}.ts-auth-tabs{display:flex;gap:5px;padding:4px;border-radius:10px;background:#050b16;border:1px solid rgba(117,150,193,.12)}.ts-auth-tabs button{flex:1;border:0;border-radius:7px;background:transparent;padding:9px 5px;color:#8fa2bd;font-size:8px;font-weight:950;letter-spacing:.6px}.ts-auth-tabs button.active{background:linear-gradient(100deg,#20c9ed,#4e8cff);color:#04101c;box-shadow:0 3px 13px rgba(29,172,255,.2)}.ts-form-fields{display:grid;gap:8px}.ts-input-wrap{height:43px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid rgba(120,151,192,.2);border-radius:10px;background:#050b16;transition:.2s}.ts-input-wrap:focus-within{border-color:#25cfff;box-shadow:0 0 0 3px rgba(37,207,255,.08)}.ts-input-wrap>span{width:15px;text-align:center;color:#50cfff;font-size:15px}.ts-input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#eff7ff;font:500 11px Inter, sans-serif}.ts-input-wrap input::placeholder{color:#73849f}.ts-create-account{height:46px;border:0;border-radius:11px;background:linear-gradient(100deg,#21d9f4,#4782ff 55%,#ed4ac6);color:#03101b;font-size:10px;font-weight:950;letter-spacing:.7px;box-shadow:0 8px 22px rgba(41,147,255,.18);display:flex;align-items:center;justify-content:center;gap:12px}.ts-create-account span{font-size:17px}.ts-forgot{align-self:center;border:0;background:none;color:#55d9ff;font-size:9px;text-decoration:underline}.ts-payment-actions{display:grid;gap:7px;margin-top:5px}.ts-payment-actions>button{height:42px;border-radius:10px;border:1px solid rgba(124,151,190,.18);background:#0b1424;color:#6e7e96;font-size:10px;font-weight:900;cursor:not-allowed;opacity:.65}.ts-payment-actions>button:first-child{background:linear-gradient(100deg,rgba(28,198,224,.12),rgba(72,103,255,.12),rgba(220,61,180,.12));border-color:rgba(50,197,255,.3);color:#b5cde7}.ts-payment-actions>button span{font-size:16px;margin-right:8px}.ts-payment-actions>div{text-align:center;color:#71829c;font-size:8px;font-weight:900}.ts-payment-actions>small{font-size:8px;line-height:1.45;color:#73839c;text-align:center}.ts-payment-brands{display:flex;align-items:center;justify-content:center;gap:19px;padding:10px 0 3px;border-top:1px solid rgba(130,153,190,.12);margin-top:3px}.ts-payment-brands span{font-size:9px;font-weight:950;color:#61d7f6}.ts-payment-brands b{font-size:10px;font-style:italic;color:#d6e1f1}.ts-payment-brands .mc{font-size:17px;letter-spacing:-8px;color:#e9a65b;padding-right:7px}.ts-payment-brands .elo{font-size:15px;color:#f2d25f;font-weight:950}.ts-register-legal{font-size:8px;line-height:1.55;color:#63738d;text-align:center;margin:3px 0 0}.ts-public-effects{max-width:1580px;margin:68px auto 0;padding-top:25px;border-top:1px solid rgba(126,157,198,.13)}.ts-public-effects>div:first-child{text-align:center;margin-bottom:18px}.ts-public-effects h2{font-size:17px;font-weight:950;color:#f0f6ff}.ts-public-effects p{font-size:10px;color:#8294af;margin-top:5px}.ts-entry-footer{text-align:center;margin:35px auto 0;color:#526580;font-size:8px;font-weight:900;letter-spacing:2px}.ts-entry-footer span{color:#27dfff;padding:0 7px}
+    .ts-register-column{min-width:0;scroll-margin-top:20px}.ts-register-card{position:relative;padding:23px 22px 18px;border-radius:23px;background:linear-gradient(150deg,rgba(12,22,39,.98),rgba(6,11,22,.99));border:1px solid transparent;background-clip:padding-box;box-shadow:0 26px 80px rgba(0,0,0,.5),0 0 34px rgba(0,166,255,.08);isolation:isolate}.ts-register-card:before{content:"";position:absolute;z-index:-1;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(145deg,rgba(34,218,255,.8),rgba(67,106,255,.35) 45%,rgba(238,64,195,.8));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.ts-register-secure{display:flex;align-items:center;gap:8px;color:#8ceaff;font-size:9px;font-weight:950;letter-spacing:1.3px}.ts-register-secure>span{font-size:20px;color:#4eaeff}.ts-register-secure i{flex:1;height:1px;background:linear-gradient(90deg,rgba(44,205,255,.35),transparent)}.ts-register-secure small{font-size:7px;color:#637b9b;letter-spacing:.8px}.ts-register-price{margin:14px 0 17px}.ts-register-price small{display:block;color:#91a4c0;font-size:9px;letter-spacing:1.4px;font-weight:850}.ts-register-price strong{display:block;font-size:clamp(34px,3.3vw,44px);line-height:1.1;letter-spacing:-1.8px;font-weight:950;color:#fff;margin:4px 0 10px}.ts-register-price>div{height:3px;width:100%;border-radius:9px;background:linear-gradient(90deg,#23dcff,#557bff 52%,#ed4bc8);box-shadow:0 0 14px rgba(37,198,255,.25)}.ts-register-price p{font-size:10px;color:#8d9db5;margin:10px 0 0}.ts-register-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}.ts-register-heading>b{font-size:16px;color:#f4f8ff;font-weight:900}.ts-register-heading>span{font-size:9px;color:#8799b3}.ts-register-heading button{border:0;background:none;color:#4bdcff;font-weight:900;cursor:pointer}.ts-auth-form{display:flex;flex-direction:column;gap:10px}.ts-social-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ts-social-buttons button{height:39px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(133,160,200,.22);border-radius:10px;background:rgba(13,23,40,.85);color:#e3edfa;font-size:9px;font-weight:800;white-space:nowrap}.ts-social-buttons button:hover{border-color:rgba(46,207,255,.55);background:rgba(23,45,68,.8)}.ts-google-g{font-size:14px;font-weight:950;color:#fff}.ts-facebook-f{font-size:16px;font-weight:950;color:#72a7ff}.ts-form-divider{display:flex;align-items:center;gap:9px;color:#6e819e;font-size:8px;font-weight:900;letter-spacing:1px;margin:2px 0}.ts-form-divider span{height:1px;flex:1;background:rgba(128,153,189,.17)}.ts-auth-tabs{display:flex;gap:5px;padding:4px;border-radius:10px;background:#050b16;border:1px solid rgba(117,150,193,.12)}.ts-auth-tabs button{flex:1;border:0;border-radius:7px;background:transparent;padding:9px 5px;color:#8fa2bd;font-size:8px;font-weight:950;letter-spacing:.6px}.ts-auth-tabs button.active{background:linear-gradient(100deg,#20c9ed,#4e8cff);color:#04101c;box-shadow:0 3px 13px rgba(29,172,255,.2)}.ts-form-fields{display:grid;gap:8px}.ts-input-wrap{height:43px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid rgba(120,151,192,.2);border-radius:10px;background:#050b16;transition:.2s}.ts-input-wrap:focus-within{border-color:#25cfff;box-shadow:0 0 0 3px rgba(37,207,255,.08)}.ts-input-wrap>span{width:15px;text-align:center;color:#50cfff;font-size:15px}.ts-input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#eff7ff;font:500 11px Inter, sans-serif}.ts-input-wrap input::placeholder{color:#73849f}.ts-create-account{height:46px;border:0;border-radius:11px;background:linear-gradient(100deg,#21d9f4,#4782ff 55%,#ed4ac6);color:#03101b;font-size:10px;font-weight:950;letter-spacing:.7px;box-shadow:0 8px 22px rgba(41,147,255,.18);display:flex;align-items:center;justify-content:center;gap:12px}.ts-create-account span{font-size:17px}.ts-forgot{align-self:center;border:0;background:none;color:#55d9ff;font-size:9px;text-decoration:underline}.ts-payment-actions{display:grid;gap:7px;margin-top:5px}.ts-payment-actions>button{height:42px;border-radius:10px;border:1px solid rgba(124,151,190,.18);background:#0b1424;color:#6e7e96;font-size:10px;font-weight:900;cursor:not-allowed;opacity:.65}.ts-payment-actions>button:first-child{background:linear-gradient(100deg,rgba(28,198,224,.12),rgba(72,103,255,.12),rgba(220,61,180,.12));border-color:rgba(50,197,255,.3);color:#b5cde7}.ts-payment-actions>button span{font-size:16px;margin-right:8px}.ts-payment-actions>div{text-align:center;color:#71829c;font-size:8px;font-weight:900}.ts-payment-actions>small{font-size:8px;line-height:1.45;color:#73839c;text-align:center}.ts-payment-brands{display:flex;align-items:center;justify-content:center;gap:19px;padding:10px 0 3px;border-top:1px solid rgba(130,153,190,.12);margin-top:3px}.ts-payment-brands span{font-size:9px;font-weight:950;color:#61d7f6}.ts-payment-brands b{font-size:10px;font-style:italic;color:#d6e1f1}.ts-payment-brands .mc{font-size:17px;letter-spacing:-8px;color:#e9a65b;padding-right:7px}.ts-payment-brands .elo{font-size:15px;color:#f2d25f;font-weight:950}.ts-register-legal{font-size:8px;line-height:1.55;color:#63738d;text-align:center;margin:3px 0 0}.ts-public-effects{max-width:1580px;margin:68px auto 0;padding-top:25px;border-top:1px solid rgba(126,157,198,.13)}.ts-public-effects>div:first-child{text-align:center;margin-bottom:18px}.ts-public-effects h2{font-size:17px;font-weight:950;color:#f0f6ff}.ts-public-effects p{font-size:10px;color:#8294af;margin-top:5px}.ts-entry-footer{text-align:center;margin:35px auto 0;color:#526580;font-size:8px;font-weight:900;letter-spacing:2px}.ts-entry-footer span{color:#27dfff;padding:0 7px}
     @media(max-width:1120px){.ts-entry-grid{grid-template-columns:minmax(240px,.9fr) minmax(270px,.8fr);max-width:900px}.ts-register-column{grid-column:1/-1;max-width:560px;width:100%;justify-self:center}.ts-entry-copy h1{font-size:clamp(38px,5vw,54px)}}
     @media(max-width:680px){.ts-entry-header{height:66px;padding:0 15px}.ts-brand-mark{width:33px;height:33px}.ts-brand-name b{font-size:17px}.ts-brand-name strong{font-size:16px}.ts-entry-nav{gap:9px}.ts-entry-nav>a:not(.ts-header-cta),.ts-entry-nav>i,.ts-entry-nav>button:not(.ts-admin-entry){display:none}.ts-entry-nav .ts-header-cta{padding:10px 13px;font-size:10px}.ts-entry-nav .ts-admin-entry{display:none}.ts-entry-main{padding:30px 15px 22px}.ts-entry-grid{grid-template-columns:1fr;gap:30px;max-width:480px}.ts-entry-copy{padding:0 3px}.ts-entry-copy h1{font-size:clamp(38px,10vw,51px);letter-spacing:-2px;margin-top:20px}.ts-entry-description{font-size:12px}.ts-entry-benefits{margin-top:22px}.ts-phone-column{order:2}.ts-phone-frame{width:min(83vw,310px)}.ts-register-column{grid-column:auto;order:3;max-width:none}.ts-register-card{padding:20px 16px 16px}.ts-public-effects{margin-top:45px}.ts-compatibility{gap:10px;padding:11px}.ts-compatibility b{font-size:10px}.ts-compatibility small{font-size:8px}}
     @media(min-width:681px) and (max-width:1120px){.ts-phone-column{grid-column:2;grid-row:1/3}.ts-entry-copy{grid-column:1;grid-row:1}.ts-register-column{grid-row:2}}
@@ -256,9 +263,10 @@
         <div id="checkoutBox" class="ts-register-column">
           <div class="ts-register-card">
             <div class="ts-register-secure"><span>⬡</span> COMPRA SEGURA <i></i><small>AMBIENTE PROTEGIDO</small></div>
-            <div class="ts-register-price"><small>ACESSO TIK SCAN PRO</small><strong>R$ 99,90</strong><div></div><p>Crie sua conta e prepare seu acesso à plataforma.</p></div>
+            <div class="ts-register-price"><small>ACESSO TIK SCAN PRO</small><strong>R$ 99,00</strong><div></div><p>Crie sua conta e prepare seu acesso à plataforma.</p></div>
             <div class="ts-register-heading"><b>Crie sua conta</b><span>Já tem acesso? <button type="button" id="tsCardLogin" onclick="document.getElementById('tsTabLogin')?.click()">Entrar</button></span></div>
             <div id="tsAuthPanel" class="ts-auth-form">
+              <div class="ts-form-divider"><span></span>CADASTRO COM E-MAIL E SENHA<span></span></div>
               <div class="ts-auth-tabs"><button id="tsTabSignup" type="button" class="active">CRIAR CONTA</button><button id="tsTabLogin" type="button">JÁ TENHO CONTA</button></div>
               <div id="tsSignupFields" class="ts-form-fields">
                 <label class="ts-input-wrap"><span>♙</span><input id="tsFullName" autocomplete="name" type="text" placeholder="Nome completo" /></label>
@@ -272,8 +280,8 @@
               <button id="tsAuthSubmit" type="button" class="ts-create-account">CRIAR MINHA CONTA <span>→</span></button>
               <button id="tsForgotPassword" type="button" class="ts-forgot">Esqueci minha senha</button>
               <div id="tsAuthStatus" role="status" aria-live="polite" class="hidden rounded-xl border border-ts-border bg-ts-bg p-3 text-xs text-slate-200"></div>
-              <div id="tsAuthenticatedBox" class="hidden space-y-3 rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-4"><div class="text-sm font-black text-emerald-300">Conta autenticada</div><p id="tsAuthenticatedEmail" class="text-xs text-slate-300"></p><p class="text-xs text-slate-400">A autenticação está ativa. Após a confirmação do pagamento de R$ 99,90 pelo Mercado Pago, seu acesso PRO será liberado nesta conta.</p><button id="tsSignOut" type="button" class="rounded-lg border border-ts-border px-4 py-2 text-xs font-bold text-white">Sair da conta</button></div>
-              <div class="ts-payment-actions"><button id="tsMercadoPagoCheckout" type="button" class="ts-create-account"><span>▦</span> PAGAR R$ 99,90 COM PIX OU CARTÃO <span>→</span></button><small>Checkout seguro do Mercado Pago. Pix ou cartão de crédito, com parcelamento conforme as opções liberadas para sua conta.</small></div>
+              <div id="tsAuthenticatedBox" class="hidden space-y-3 rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-4"><div class="text-sm font-black text-emerald-300">Conta autenticada</div><p id="tsAuthenticatedEmail" class="text-xs text-slate-300"></p><p class="text-xs text-slate-400">A autenticação está ativa. Após a confirmação do pagamento de R$ 99,00 pelo Mercado Pago, seu acesso PRO será liberado nesta conta.</p><button id="tsSignOut" type="button" class="rounded-lg border border-ts-border px-4 py-2 text-xs font-bold text-white">Sair da conta</button></div>
+              <div class="ts-payment-actions"><button id="tsMercadoPagoCheckout" type="button" class="ts-create-account"><span>▦</span> PAGAR R$ 99,00 COM PIX OU CARTÃO <span>→</span></button><small>Checkout seguro do Mercado Pago. Pix ou cartão de crédito, com parcelamento conforme as opções liberadas para sua conta.</small></div>
               <div class="ts-payment-brands"><span>PIX</span><b>VISA</b><b class="mc">●●</b><b class="elo">elo</b></div>
               <p class="ts-register-legal">Ao criar sua conta, você poderá acessar o TIK SCAN PRO com seus dados. A assinatura e os serviços adicionais serão cobrados somente em fluxos de pagamento confirmados.</p>
             </div>
@@ -430,6 +438,12 @@
               </div>
             </div>
           </div>
+          <div id="previewAccessNotice" class="hidden mb-5 rounded-2xl border border-cyan-400/30 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-fuchsia-500/10 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div><div class="text-[10px] font-black tracking-[.18em] text-cyan-300">MODO DEMONSTRAÇÃO</div><h3 class="mt-1 text-base sm:text-lg font-black text-white">Explore os efeitos antes de liberar o PRO</h3><p class="mt-1 text-xs text-slate-300">Você pode assistir às prévias. Downloads WEBM, comandos, automações e sobreposições são liberados após a confirmação do pagamento.</p></div>
+              <div class="flex gap-2 shrink-0"><button id="previewUnlockButton" type="button" class="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3 text-[10px] font-black text-slate-950">LIBERAR PRO · R$ 99,00</button><button id="previewSignOut" type="button" class="rounded-xl border border-slate-600 px-3 py-3 text-[10px] font-bold text-slate-200">SAIR</button></div>
+            </div>
+          </div>
           <section class="ts-studio-hero" aria-labelledby="tsStudioTitle">
             <div class="ts-studio-kicker">INTEGRAÇÃO OFICIAL · TIKTOK LIVE STUDIO</div>
             <h3 id="tsStudioTitle" class="ts-studio-title">Sua live. Seus efeitos. Tudo no TikTok LIVE Studio.</h3>
@@ -447,7 +461,7 @@
             </div>
             <div class="ts-guide-nav"><button type="button" id="tsGuidePrev">← Anterior</button><span>4 ETAPAS · 1 ESPAÇO DE ANÚNCIO</span><button type="button" id="tsGuideNext">Próxima →</button></div>
           </div>
-          <div class="eb-library-intro"><div><span class="eb-eyebrow">BIBLIOTECA PRO</span><h3>Seu arsenal de efeitos</h3><p>Toque em qualquer efeito para abrir a prévia. Baixe em WEBM transparente para sua live.</p></div><div class="eb-library-count"><span class="eb-live-dot"></span><span id="libraryPackCount">CATÁLOGO DE EFEITOS</span></div></div>
+          <div class="eb-library-intro"><div><span class="eb-eyebrow">BIBLIOTECA PRO</span><h3>Seu arsenal de efeitos</h3><p>Toque em qualquer efeito para assistir à prévia. O download WEBM fica disponível no acesso PRO.</p></div><div class="eb-library-count"><span class="eb-live-dot"></span><span id="libraryPackCount">CATÁLOGO DE EFEITOS</span></div></div>
           <div id="clientPackGrid" class="eb-effects-grid"></div>
           <div class="hidden" aria-hidden="true"><div id="effectPreviewScreen"><div id="effectPreviewEmpty"></div><video id="effectPreviewVideo" playsinline controls></video></div><div id="effectPreviewName"></div><button id="effectPreviewPlay" type="button" disabled></button></div>
         </section>
@@ -734,7 +748,7 @@
     <section class="ts-preview-dialog">
       <header><div><span>PRÉVIA DO EFEITO</span><h3 id="tsPreviewTitle">Efeito selecionado</h3></div><button type="button" data-close-preview aria-label="Fechar prévia">×</button></header>
       <div class="ts-preview-stage checkerboard-bg"><canvas id="tsPreviewCanvas" width="1080" height="1920"></canvas><video id="tsPreviewPlayer" class="hidden" playsinline muted loop></video><div id="tsPreviewFallback" class="hidden"><video id="tsPreviewFallbackVideo" playsinline controls></video></div></div>
-      <footer><span>ARQUIVO ORIGINAL MP4 · DOWNLOAD EM WEBM TRANSPARENTE</span><button type="button" id="tsPreviewDownload" class="export-webm-btn">Baixar WEBM</button></footer>
+      <footer><span id="tsPreviewFooterNote">PRÉVIA DO EFEITO</span><button type="button" id="tsPreviewDownload" class="export-webm-btn">Baixar WEBM</button></footer>
     </section>
   </div>
 
@@ -765,7 +779,7 @@
     function buildClientInviteUrl(c){const clean=window.location.href.split('?')[0].split('#')[0],p=new URLSearchParams({u:c.user,exp:c.exp,plan:c.plan,k:c.sig});if(c.ws)p.set('ws',c.ws);return`${clean}?${p.toString()}`;}
 
     let globalCatalog={comercialUrl:'pack/comercial.webm',itens:[]};
-    let isAdminUser=false, activeClientLink=window.location.href, currentCatFilter='Todos';
+    let isAdminUser=false, isPreviewOnly=false, activeClientLink=window.location.href, currentCatFilter='Todos';
 
     async function fetchGlobalCatalog(){
       try{
@@ -897,6 +911,7 @@
     }
 
     async function exportMp4ToTransparentWebm(src,outName,btn){
+      if(isPreviewOnly){showToast('O download WEBM é exclusivo do acesso PRO.');return;}
       const mime=['video/webm;codecs=vp8,opus','video/webm;codecs=vp8','video/webm;codecs=vp9,opus','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
       if(!mime)return showToast('Seu navegador não suporta gravação WebM.');
       const origTxt=btn.textContent;btn.disabled=true;btn.textContent='Preparando...';
@@ -1006,7 +1021,7 @@
             <span class="ts-effect-view">VER EFEITO <b>↗</b></span>
           </button>
           <div class="ts-effect-info"><div class="ts-effect-name">${it.nome}</div><span>${it.categoria||'EFEITO 3D'}</span></div>
-          ${isMp4?`<button type="button" data-export-mp4="${it.arquivo}" data-export-name="${webmName}" class="export-webm-btn ts-effect-download">↓ <span>BAIXAR WEBM</span></button>`:`<a href="${it.arquivo}" download="${fname}" class="ts-effect-download">↓ <span>BAIXAR WEBM</span></a>`}
+          ${isPreviewOnly?`<div class="ts-preview-locked-note">🔒 DOWNLOAD LIBERADO NO PRO</div>`:(isMp4?`<button type="button" data-export-mp4="${it.arquivo}" data-export-name="${webmName}" class="export-webm-btn ts-effect-download">↓ <span>BAIXAR WEBM</span></button>`:`<a href="${it.arquivo}" download="${fname}" class="ts-effect-download">↓ <span>BAIXAR WEBM</span></a>`)}
         </article>`
       }).join('');
       grid.querySelectorAll('.ts-effect-visual').forEach(btn=>btn.addEventListener('click',()=>openEffectPreview(btn.dataset.openEffect,btn.dataset.effectTitle,btn.dataset.exportName)));
@@ -1043,6 +1058,23 @@
       document.getElementById('tsPassword').autocomplete=signup?'new-password':'current-password';
       document.getElementById('tsPasswordConfirm').value='';authStatus.classList.add('hidden');
     }
+    function hasValidPaidLink(){
+      const q=new URLSearchParams(window.location.search),u=q.get('u'),exp=q.get('exp'),plan=q.get('plan'),k=q.get('k');
+      if(!u||!exp||!plan||!k||k!==signClientToken(u,exp,plan))return false;
+      const today=new Date().toISOString().slice(0,10);return exp==='vitalicio'||exp>=today;
+    }
+    function enterPreviewPortal(){
+      isPreviewOnly=true;document.body.classList.add('ts-preview-only');
+      document.getElementById('publicLandingShell')?.classList.add('hidden');
+      document.getElementById('mainAppShell')?.classList.remove('hidden');
+      document.getElementById('supportFloatingWrap')?.classList.add('hidden');
+      document.getElementById('adminSidebarSection')?.classList.add('hidden');
+      document.getElementById('headerPlanPill').textContent='DEMO';
+      document.getElementById('previewAccessNotice')?.classList.remove('hidden');
+      document.querySelectorAll('#sidebarDrawer [data-tab], .ts-bottom-nav [data-tab], #tsMoreNavPanel [data-tab]').forEach(b=>{if(b.dataset.tab!=='effectbattle')b.classList.add('hidden');});
+      document.getElementById('tsMoreNavPanel')?.classList.add('hidden');
+      switchTab('effectbattle');renderClientPackDownloads();
+    }
     function showAuthenticated(session){
       if(!session?.user)return;
       document.getElementById('tsAuthenticatedBox').classList.remove('hidden');
@@ -1052,19 +1084,19 @@
       document.getElementById('tsPassword').classList.add('hidden');
       document.getElementById('tsPasswordConfirm').classList.add('hidden');
       document.getElementById('tsForgotPassword').classList.add('hidden');
+      if(!hasValidPaidLink())enterPreviewPortal();
     }
     async function initSupabaseAuth(){
       try{
-        const cfgRes=await fetch(`${API_BASE}/api/supabase-config`,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
-        const cfg=await cfgRes.json().catch(()=>({}));
-        if(!cfgRes.ok)throw new Error(cfg.error||`Falha ao carregar a configuração do Supabase (HTTP ${cfgRes.status}).`);
-        if(!cfg.url||!cfg.key)throw new Error('Configuração pública do Supabase incompleta. Confira SUPABASE_URL e SUPABASE_ANON_KEY na Vercel.');
-        const parsedUrl=new URL(cfg.url);
-        if(parsedUrl.protocol!=='https:')throw new Error('A URL do Supabase precisa usar HTTPS.');
-        supabase=createClient(parsedUrl.origin,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-        const {data,error}=await supabase.auth.getSession();
-        if(error)throw error;
-        if(data.session)showAuthenticated(data.session);
+        const cfgRes=await fetch(`${API_BASE}/api/supabase-config`,{cache:'no-store'});
+        if(!cfgRes.ok)throw new Error('Configuração pública do Supabase não encontrada na Vercel.');
+        const cfg=await cfgRes.json();
+        if(!cfg.url||!cfg.key)throw new Error('SUPABASE_URL ou chave pública não configurada.');
+        supabase=createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+        const {data:{session}}=await supabase.auth.getSession();
+        if(session){
+          showAuthenticated(session);
+        }
         supabase.auth.onAuthStateChange((_event,session)=>{if(session)showAuthenticated(session);});
       }catch(e){authMessage(e.message||'Não foi possível conectar ao Supabase.',true);}
     }
@@ -1097,9 +1129,15 @@
       authMessage(error?error.message:'Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.',!!error);
     });
     document.getElementById('tsSignOut').addEventListener('click',async()=>{await supabase?.auth.signOut();window.location.reload();});
+    document.getElementById('previewUnlockButton')?.addEventListener('click',()=>{
+      const checkout=document.getElementById('tsMercadoPagoCheckout');
+      if(!checkout){showToast('Checkout indisponível. Atualize a página e tente novamente.');return;}
+      checkout.click();
+    });
+    document.getElementById('previewSignOut')?.addEventListener('click',async()=>{await supabase?.auth.signOut();window.location.href=baseCleanUrl;});
     initSupabaseAuth();
 
-    // CHECKOUT OFICIAL MERCADO PAGO — PIX + CARTÃO (R$ 99,90)
+    // CHECKOUT OFICIAL MERCADO PAGO — PIX + CARTÃO (R$ 99,00)
     const mpCheckoutButton=document.getElementById('tsMercadoPagoCheckout');
     if(mpCheckoutButton){
       mpCheckoutButton.addEventListener('click',async()=>{
@@ -1294,6 +1332,7 @@
       if(!modal||!player||!canvas)return;
       selectedPreviewExport={src,outName};
       document.getElementById('tsPreviewTitle').textContent=title||'Efeito';
+      const dl=document.getElementById('tsPreviewDownload'),note=document.getElementById('tsPreviewFooterNote');if(dl)dl.classList.toggle('hidden',isPreviewOnly);if(note)note.textContent=isPreviewOnly?'PRÉVIA DISPONÍVEL · DOWNLOAD NO PLANO PRO':'ARQUIVO ORIGINAL MP4 · DOWNLOAD EM WEBM TRANSPARENTE';
       cancelAnimationFrame(previewRaf);player.pause();player.src=src;player.load();modal.classList.remove('hidden');document.body.classList.add('ts-modal-open');
       if(!previewKeyer)previewKeyer=createWebGLKeyer(canvas);
       player.onerror=()=>{document.getElementById('tsPreviewFallback').classList.remove('hidden');const fb=document.getElementById('tsPreviewFallbackVideo');fb.removeAttribute('src');fb.poster='';fb.insertAdjacentHTML('afterend','<div class="absolute inset-0 grid place-items-center p-5 text-center text-xs text-rose-200 bg-slate-950/90">Não foi possível carregar este vídeo. Confira se o arquivo MP4 está publicado no catálogo.</div>');};
@@ -1307,13 +1346,14 @@
     }
     function closeEffectPreview(){const modal=document.getElementById('tsEffectPreviewModal'),player=document.getElementById('tsPreviewPlayer');cancelAnimationFrame(previewRaf);player?.pause();if(player)player.removeAttribute('src');const fallback=document.getElementById('tsPreviewFallbackVideo');if(fallback){fallback.pause();fallback.removeAttribute('src');}document.getElementById('tsPreviewFallback')?.classList.add('hidden');modal?.classList.add('hidden');document.body.classList.remove('ts-modal-open');}
     document.querySelectorAll('[data-close-preview]').forEach(b=>b.addEventListener('click',closeEffectPreview));
-    document.getElementById('tsPreviewDownload')?.addEventListener('click',e=>{if(selectedPreviewExport)exportMp4ToTransparentWebm(selectedPreviewExport.src,selectedPreviewExport.outName,e.currentTarget);});
+    document.getElementById('tsPreviewDownload')?.addEventListener('click',e=>{if(isPreviewOnly){showToast('O download WEBM é exclusivo do acesso PRO.');return;}if(selectedPreviewExport)exportMp4ToTransparentWebm(selectedPreviewExport.src,selectedPreviewExport.outName,e.currentTarget);});
     document.getElementById('btnMoreNav')?.addEventListener('click',()=>document.getElementById('tsMoreNavPanel')?.classList.toggle('hidden'));
 
     // NAVEGAÇÃO
     const titles={dashboard:'Principal',exclusive:'Efeito Personalizado',effectbattle:'Effect Battle (.WEBM Transparente)',events:'Events & Triggers Automáticos',sobreposicoes:'Sobreposições ao Vivo',conexao:'Conexão TikTok Live',tts:'Sound Alerts & Voice Bot (TTS)',guia:'Integração TikTok LIVE Studio',admpack:'Publicar Pack Global (Admin)',vfx:'Estúdio Chroma Key (.WEBM)',admlinks:'Links VIP Influenciadores',adminknowledge:'Treinar Central Inteligente'};
     function closeMobileDrawer(){const sb=document.getElementById('sidebarDrawer');if(sb){sb.classList.add('hidden');sb.classList.remove('fixed','inset-y-0','left-0','z-40');}}
     function switchTab(id){
+      if(isPreviewOnly&&id!=='effectbattle'){showToast('Este recurso é exclusivo do plano PRO. Libere o acesso para continuar.');id='effectbattle';}
       if(!isAdminUser&&['admpack','vfx','admlinks','adminknowledge'].includes(id))id='dashboard';
       liveData.activeTab=id;
       document.querySelectorAll('.side-tab').forEach(b=>{const c=b.dataset.tab===id;b.classList.toggle('bg-blue-600',c&&!b.classList.contains('ts-dashboard-link'));b.classList.toggle('text-white',c);b.classList.toggle('text-slate-300',!c);b.classList.toggle('active',c);});
@@ -1363,8 +1403,13 @@
     };
     window.addEventListener('storage',e=>{if(e.key==='tikscan_fx_event'&&e.newValue){try{const d=JSON.parse(e.newValue);if(d.arquivo)playFxOnElement(document.getElementById('fxStageVideo'),d.arquivo,null);}catch{}}});
 
-    ['Moedas','Likes','Shares','Gifter','Notif'].forEach(k=>{const el=document.getElementById(`obsUrl${k}`);if(el)el.value=`${baseCleanUrl}?overlay=${k.toLowerCase()}`;});
-    document.getElementById('obsUrlEventos').value=`${baseCleanUrl}?overlay=eventos`;
+    function buildProtectedFeatureUrl(param,value){
+      const url=new URL(baseCleanUrl);const current=new URLSearchParams(window.location.search);
+      ['u','exp','plan','k','ws'].forEach(k=>{if(current.has(k))url.searchParams.set(k,current.get(k));});
+      url.searchParams.set(param,value);return url.toString();
+    }
+    ['Moedas','Likes','Shares','Gifter','Notif'].forEach(k=>{const el=document.getElementById(`obsUrl${k}`);if(el)el.value=buildProtectedFeatureUrl('overlay',k.toLowerCase());});
+    document.getElementById('obsUrlEventos').value=buildProtectedFeatureUrl('overlay','eventos');
     document.querySelectorAll('.copy-btn').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard?.writeText(document.getElementById(b.dataset.copy).value);showToast('Link copiado!');}));
 
     function updateUserLabels(u,m,ok=false){
@@ -1613,18 +1658,24 @@
     fetchGlobalCatalog();
 
     const qp=new URLSearchParams(window.location.search),invU=qp.get('u'),invE=qp.get('exp'),invP=qp.get('plan'),invK=qp.get('k'),invW=qp.get('ws'),ov=qp.get('overlay'),fxParam=qp.get('fx');
-    if(fxParam){
+    if(fxParam&&!hasValidPaidLink()){
+      document.getElementById('accessBlockedReason').textContent='A prévia é aberta no portal. O player OBS/Prism e os arquivos de efeito são exclusivos do acesso PRO.';document.getElementById('accessBlockedScreen').classList.remove('hidden');
+    }else if(fxParam){
       document.documentElement.classList.add('obs-clean-html');
       document.body.classList.add('obs-clean-mode');
       document.getElementById('fxPlayerScreen').classList.remove('hidden');
       const v=document.getElementById('fxStageVideo');
       v.loop=qp.get('loop')==='1';
       playFxOnElement(v,fxParam,null);
+    }else if(ov==='eventos'&&!hasValidPaidLink()){
+      document.getElementById('accessBlockedReason').textContent='A sobreposição de eventos é exclusiva do acesso PRO.';document.getElementById('accessBlockedScreen').classList.remove('hidden');
     }else if(ov==='eventos'){
       document.documentElement.classList.add('obs-clean-html');
       document.body.classList.add('obs-clean-mode');
       document.getElementById('fxPlayerScreen').classList.remove('hidden');
       if(invW)connectWsUrl(invW);
+    }else if(ov&&['moedas','likes','shares','gifter','notif'].includes(ov)&&!hasValidPaidLink()){
+      document.getElementById('accessBlockedReason').textContent='As molduras e sobreposições são exclusivas do acesso PRO.';document.getElementById('accessBlockedScreen').classList.remove('hidden');
     }else if(ov&&['moedas','likes','shares','gifter','notif'].includes(ov)){
       enterCleanMode(ov);
     }else if(invU&&invE&&invP&&invK){
